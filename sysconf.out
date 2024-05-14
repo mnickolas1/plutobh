@@ -1,0 +1,12 @@
+USER           = nick
+WORKING_DIR    = /home/nick/Downloads/pluto4.4/PLUTO
+SYSTEM_NAME    = Linux
+NODE_NAME      = nick-HP-Pro-x360-435-13-3-inch-G9-Notebook-PC
+RELEASE        = 6.5.0-28-generic
+ARCH           = x86_64
+BYTE_ORDER     = little
+VERSION        = #29~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Thu Apr  4 14:39:20 UTC 2
+PLUTO_DIR      = /home/nick/Downloads/pluto4.4/PLUTO
+PLUTO_VERSION  = "4.4-patch2"
+C_COMPILER     = gcc
+MPI_C_COMPILER = mpicc

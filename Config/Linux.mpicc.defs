@@ -1,0 +1,43 @@
+########################################################################
+#                                                
+#     Configuration file for mpicc (parallel)
+#             
+########################################################################
+
+CC       = mpicc
+CFLAGS   = -c -O3 -Wundef
+LDFLAGS  = -lm
+
+PARALLEL = TRUE
+USE_HDF5 = TRUE
+USE_PNG  = FALSE
+
+#######################################
+# MPI additional spefications
+#######################################
+
+ifeq ($(strip $(PARALLEL)), TRUE)
+
+INCLUDE_DIRS += -I/usr/lib/x86_64-linux-gnu/openmpi/include/serial/
+LDFLAGS      += -L/usr/lib/x86_64-linux-gnu/openmpi/lib/ -lmpi
+
+endif
+
+#######################################
+#    HDF5 library options
+#######################################
+
+ifeq ($(strip $(USE_HDF5)), TRUE)
+
+INCLUDE_DIRS += -I/usr/lib/x86_64-linux-gnu/hdf5/openmpi/include/
+LDFLAGS      += -L/usr/lib/x86_64-linux-gnu/hdf5/openmpi/lib/ -lhdf5 -lz
+
+endif
+
+#######################################
+#     PNG library options
+#######################################
+
+ifeq ($(strip $(USE_PNG)), TRUE)
+ LDFLAGS += -lpng
+endif
