@@ -8,7 +8,7 @@
 #include "pluto.h"
 
 /* ********************************************************************* */
-void Particles_JET_Update(Data *data)
+void Particles_JETS_Update(Data *data)
 /*!
  *  Add source term to the right hand side of the conservative HD
  *  equations.
@@ -17,7 +17,6 @@ void Particles_JET_Update(Data *data)
  * 
  *********************************************************************** */
 {
-#if PARTICLES_JET_FEEDBACK == YES
   int i,j,k;
   double x, y, z, r2;
   double Radius = 10;
@@ -43,6 +42,4 @@ void Particles_JET_Update(Data *data)
     else
       p->color = 2;
   }
-
-#endif  /* PARTICLES_JET_FEEDBACK == YES */
 }
