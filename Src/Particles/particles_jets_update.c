@@ -35,7 +35,7 @@ void Particles_JETS_Update(Data *data)
 
       if(r2 > Radius*Radius){
         p->color = 1;
-        printf("\nJETS: Destroying Particles\n");
+        printf("\n\nJETS: Destroying Particles\n\n");
         }
     } 
 
