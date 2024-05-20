@@ -216,8 +216,7 @@ void Particles_Inject(Data *data, Grid *grid)
  *  \param [in]  grid    Pointer to the PLUTO grid structure.
  *********************************************************************** */
 {
-#if PARTICLES == PARTICLES_JET
-#if PARTICLES_JET_FEEDBACK == YES
+#if PARTICLES == PARTICLES_JETS
   double Pj, Mj, Vj;
   int status;
   Particle p; 
@@ -226,7 +225,7 @@ void Particles_Inject(Data *data, Grid *grid)
   Mj = g_inputParam[MJET]; // code units
   Vj = g_inputParam[VJET]; // code units
 
-  if(Pj * (g_time - g_last_feedback_time) >= Mj * Vj*Vj){
+  if(Pj * (g_time - p_last_feedback_time) >= Mj * Vj*Vj){
     
     int particles_spawned = 0;
     int tot_particles_spawned = 2;
@@ -284,7 +283,6 @@ void Particles_Inject(Data *data, Grid *grid)
     
     Particles_SetID(data->PHead);
   }
-#endif
 #endif
 }
 

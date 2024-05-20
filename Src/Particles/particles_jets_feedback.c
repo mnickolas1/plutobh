@@ -21,7 +21,6 @@ void Particles_JET_ConservativeFeedback(Data_Arr U, Data_Arr Fcr,
  * 
  *********************************************************************** */
 {
-#if PARTICLES_JET_FEEDBACK == YES
   int    i,j,k;
 
   BOX_LOOP(box,k,j,i){
@@ -32,5 +31,4 @@ void Particles_JET_ConservativeFeedback(Data_Arr U, Data_Arr Fcr,
     U[k][j][i][ENG] -= dt*Fcr[3][k][j][i];
     #endif
   }
-#endif  /* PARTICLES_JET_FEEDBACK == YES */
 }

@@ -14,7 +14,7 @@
 /* ///////////////////////////////////////////////////////////////////// */
 #include <pluto.h>
 
-#if (PARTICLES == PARTICLES_CR) || (PARTICLES == PARTICLES_DUST) || (PARTICLES == PARTICLES_JET)
+#if (PARTICLES == PARTICLES_CR) || (PARTICLES == PARTICLES_DUST) || (PARTICLES == PARTICLES_JETS)
 /* ********************************************************************* */
 void Particles_Restart(Data *d, int nrestart, Grid *grid)
 /*!

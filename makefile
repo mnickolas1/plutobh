@@ -7,7 +7,7 @@
 pluto:                              # Default target
 
 ARCH         = Linux.mpicc.defs
-PLUTO_DIR    = /home/nick/Downloads/pluto4.4/PLUTO
+PLUTO_DIR    = /home/nick/Downloads/pluto-4.4-patch2/PLUTO
 SRC          = $(PLUTO_DIR)/Src
 INCLUDE_DIRS = -I. -I$(SRC)
 VPATH        = ./:$(SRC)/New:$(SRC):$(SRC)/Time_Stepping:$(SRC)/States
@@ -73,12 +73,12 @@ endif
 OBJ += plm_states.o
 OBJ += vec_pot_diff.o
 OBJ += vec_pot_update.o
-OBJ += rk_step.o
-OBJ += update_stage.o
-include $(SRC)/RMHD/makefile
+OBJ += ctu_step.o
+OBJ += hancock.o
+include $(SRC)/HD/makefile
 include $(SRC)/EOS/Ideal/makefile
 include $(SRC)/Particles/makefile
-#include $(SRC)/Particles/makefile_jet
+include $(SRC)/Particles/makefile_jets
 
 # ---------------------------------------------------------
 #    PLUTO target rule

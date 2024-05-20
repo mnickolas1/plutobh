@@ -252,20 +252,6 @@
 
 #endif
 
-
-/* *********************************************************************
-    Particle type: JET
-   ********************************************************************* */
-
-#if PARTICLES == PARTICLES_JET
-
-/*! Enable / disable jet particle feedback onto the gas [Jet particles]. */
-  #ifndef PARTICLES_JET_FEEDBACK
-    #define PARTICLES_JET_FEEDBACK   YES  
-  #endif
-
-#endif
-
 /* *********************************************************************
     Global variables (see globals.h for doc)
    ********************************************************************* */
@@ -274,11 +260,8 @@ extern long int p_nparticles;
 extern long int p_idCounter;
 extern int p_nrestart;
 
-
-#if PARTICLES == PARTICLES_JET
-#if PARTICLES_JET_FEEDBACK == YES
-extern double g_last_feedback_time;  
-#endif
+#if PARTICLES == PARTICLES_JETS
+extern double p_last_feedback_time; 
 #endif
 
 /* *********************************************************************
@@ -356,8 +339,7 @@ typedef struct Particle_{
 } Particle;
 #endif
 
-
-#if PARTICLES == PARTICLES_JET
+#if PARTICLES == PARTICLES_JETS
 typedef struct Particle_{
   double   coord[3];     /**< Particle coordinates */
   double   speed[3];     /**< Particle velocity */
@@ -484,12 +466,6 @@ void    Particles_LP_UpdateUpstreamSpectra(Particle* , double , double ,
 void    Particles_LP_UpdateSpectra(Data *, double, Grid *);
 void    Particles_LP_Sync_Emissivity(Particle*, double, double, double *, double *, double *);
 #endif
-#endif
-
-
-#if PARTICLES == PARTICLES_JET
-void    Particles_JET_ConservativeFeedback(Data_Arr, Data_Arr, double, RBox *);
-void    Particles_JET_Update(Data *data);
 #endif
 
 int     Particles_Number(particleNode *);

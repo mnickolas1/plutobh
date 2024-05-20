@@ -180,11 +180,8 @@ double g_inputParam[32]; /**< Array containing the user-defined parameters.
   MPI_Datatype MPI_PARTICLE;
   MPI_Datatype PartOutputType;
  #endif
-
  
-#if PARTICLES == PARTICLES_JET
-#if PARTICLES_JET_FEEDBACK == YES
-  double g_last_feedback_time = 0;  
-#endif
+#if PARTICLES == PARTICLES_JETS
+  double p_last_feedback_time = 0;  
 #endif
 #endif	

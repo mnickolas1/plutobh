@@ -1,4 +1,4 @@
-#define  PHYSICS                        RMHD
+#define  PHYSICS                        HD
 #define  DIMENSIONS                     3
 #define  GEOMETRY                       CARTESIAN
 #define  BODY_FORCE                     NO
@@ -6,7 +6,7 @@
 #define  RECONSTRUCTION                 LINEAR
 #define  TIME_STEPPING                  RK2
 #define  NTRACER                        0
-#define  PARTICLES                      PARTICLES_JET
+#define  PARTICLES                      PARTICLES_JETS
 #define  USER_DEF_PARAMETERS            3
 
 /* -- physics dependent declarations -- */
