@@ -232,7 +232,7 @@ void Particles_Inject(Data *data, Grid *grid)
     if(prank < tot_particles_spawned)
         particles_spawned = 1;
     if(prank == 0)
-      printf("\n\nJETS: Kicking Particles\n\n"); 
+      print ("\n\nJETS: Kicking Particles\n\n"); 
 
     if(particles_spawned){
        
