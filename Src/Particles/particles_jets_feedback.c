@@ -8,27 +8,35 @@
 #include "pluto.h"
 
 /* ********************************************************************* */
-void Particles_JETS_Feedback(Data_Arr U, Data_Arr Fcr,
-                                       double dt, RBox *box)
+void Particles_JETS_Feedback(Data_Arr U, RBox *box)
 /*!
  *  Add source term to the right hand side of the conservative HD
  *  equations.
  *
  * \param [out]  U   An array of conserved quantities, U[k][j][i][nv]
- * \param [in]  Fcr  An array containing the CR feedback, Fcr[4][k][j][i]
- * \param [in]  dt   The time step increment
- * \param [in] box   A pointer to a RBox structure.
+ * \param [in] box   A pointer to an RBox structure.
  * 
  *********************************************************************** */
 {
   int    i,j,k;
+  particleNode *CurNode;
+  Particle *p;
+  
+  double T = 1.e7;
+  double utherm_0  = T * CONST_kB / (g_gamma - 1) / CONST_mp / 0.6; 
+  utherm_0 /= (UNIT_VELOCITY * UNIT_VELOCITY);
 
-  BOX_LOOP(box,k,j,i){
-    U[k][j][i][MX1] -= dt*Fcr[IDIR][k][j][i];
-    U[k][j][i][MX2] -= dt*Fcr[JDIR][k][j][i];
-    U[k][j][i][MX3] -= dt*Fcr[KDIR][k][j][i];
-    #if HAVE_ENERGY
-    U[k][j][i][ENG] -= dt*Fcr[3][k][j][i];
-    #endif
+  PARTICLES_LOOP(CurNode, data->PHead){
+    p = &(CurNode->p);
+    
+    if(p->color == 1){
+
+      BOX_LOOP(box,k,j,i){
+      U[k][j][i][MX1] += p->speed[IDIR];
+      U[k][j][i][MX2] += p->speed[JDIR];
+      U[k][j][i][MX3] += p->speed[KDIR];
+      U[k][j][i][ENG] += utherm_0;
+      }
+    }
   }
 }
