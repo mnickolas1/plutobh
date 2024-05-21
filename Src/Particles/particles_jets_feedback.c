@@ -8,7 +8,7 @@
 #include "pluto.h"
 
 /* ********************************************************************* */
-void Particles_JETS_ConservativeFeedback(Data_Arr U, Data_Arr Fcr,
+void Particles_JETS_Feedback(Data_Arr U, Data_Arr Fcr,
                                        double dt, RBox *box)
 /*!
  *  Add source term to the right hand side of the conservative HD

@@ -403,6 +403,8 @@ int Integrate (Data *d, timeStep *Dts, Grid *grid)
     Particles_CR_Update (d, Dts, g_dt, grid);
     #elif PARTICLES == PARTICLES_DUST
     Particles_Dust_Update (d, Dts, g_dt, grid);
+    #elif PARTICLES == Particles_JETS
+    Particles_JETS_Update (d, g_dt);
     #elif PARTICLES == PARTICLES_LP
     #if TIME_STEPPING == RK2
     g_intStage = 1;

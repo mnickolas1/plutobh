@@ -8,16 +8,29 @@
 #include "pluto.h"
 
 /* ********************************************************************* */
-void Particles_JETS_Update(Data *data)
-/*!
- *  Add source term to the right hand side of the conservative HD
- *  equations.
- * \param [in]  dt   The time step increment
- * \param [in] box   A pointer to a RBox structure.
- * 
- *********************************************************************** */
+void Particles_JETS_Update(Data *data, double dt)
+
+/* *********************************************************************** */
 {
-  int i,j,k;
+  particleNode *CurNode;
+  Particle *p;
+  
+  PARTICLES_LOOP(CurNode, data->PHead){
+    p = &(CurNode->p);
+    
+    if(p->color > 0) return;
+
+    p->coord[IDIR] += p->speed[IDIR] * dt
+    p->coord[JDIR] += p->speed[JDIR] * dt
+    p->coord[KDIR] += p->speed[KDIR] * dt
+    } 
+}
+
+/* ********************************************************************* */
+void Particles_JETS_Color(Data *data)
+
+/* *********************************************************************** */
+{
   double x, y, z, r2;
   double Radius = 10;
   particleNode *CurNode;

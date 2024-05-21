@@ -431,6 +431,12 @@ void    Particles_LoadUniform(int, int, double *, double *, double *);
 
 int     Particles_LocateCell(double *, int *, Grid *);
 
+#if PARTICLES == PARTICLES_JETS
+void    Particles_JETS_Update(Data *, double *);
+void    Particles_JETS_Color(Data *)
+void    Particles_JETS_Feedback(Data_Arr, Data_Arr, double, RBox *);
+#endif
+
 #if PARTICLES == PARTICLES_LP
 void    Particles_LP_Update (Data *, timeStep *, double, Grid *);
 #if PARTICLES_LP_SPECTRA == YES
