@@ -434,7 +434,7 @@ int     Particles_LocateCell(double *, int *, Grid *);
 #if PARTICLES == PARTICLES_JETS
 void    Particles_JETS_Update(Data *data, double dt);
 void    Particles_JETS_Color(Data *data);
-void    Particles_JETS_Feedback(Data_Arr, Data_Arr, double, RBox *);
+void    Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid);
 #endif
 
 #if PARTICLES == PARTICLES_LP

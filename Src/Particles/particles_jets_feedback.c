@@ -8,7 +8,7 @@
 #include "pluto.h"
 
 /* ********************************************************************* */
-void Particles_JETS_Feedback(Data_Arr U, RBox *box)
+void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
 /*!
  *  Add source term to the right hand side of the conservative HD
  *  equations.
@@ -18,7 +18,8 @@ void Particles_JETS_Feedback(Data_Arr U, RBox *box)
  * 
  *********************************************************************** */
 {
-  int    i,j,k;
+  int i,j,k;
+  double x1,x1,x3,r2,radius;
   particleNode *CurNode;
   Particle *p;
   
@@ -31,11 +32,23 @@ void Particles_JETS_Feedback(Data_Arr U, RBox *box)
     
     if(p->color == 1){
 
-      BOX_LOOP(box,k,j,i){
-      U[k][j][i][MX1] += p->speed[IDIR];
-      U[k][j][i][MX2] += p->speed[JDIR];
-      U[k][j][i][MX3] += p->speed[KDIR];
-      U[k][j][i][ENG] += utherm_0;
+    DOM_LOOP(k,j,i){
+      x1 = grid->x[IDIR][i] - p->coord[IDIR];
+      x2 = grid->x[JDIR][j] - p->coord[JDIR];
+      x3 = grid->x[KDIR][k] - p->coord[KDIR];
+      
+      r2 = x1*x1 + x2*x2 + x3*x3;
+      radius = grid->dx[IDIR][i]*grid->dx[IDIR][i] + 
+        grid->dx[JDIR][j]*grid->dx[JDIR][j] + 
+          grid->dx[KDIR][k]*grid->dx[KDIR][k];
+      
+      if(r2 < radius){
+        U[k][j][i][RHO] += p->mass / grid->dV[k][j][i];
+        U[k][j][i][MX1] += p->mass * p->speed[IDIR] / grid->dV[k][j][i];
+        U[k][j][i][MX2] += p->mass * p->speed[JDIR] / grid->dV[k][j][i];
+        U[k][j][i][MX3] += p->mass * p->speed[KDIR] / grid->dV[k][j][i];
+        U[k][j][i][ENG] += p->mass * utherm_0 / grid->dV[k][j][i];
+        }
       }
     }
   }
