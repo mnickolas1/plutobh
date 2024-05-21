@@ -20,9 +20,9 @@ void Particles_JETS_Update(Data *data, double dt)
     
     if(p->color > 0) return;
 
-    p->coord[IDIR] += p->speed[IDIR] * dt
-    p->coord[JDIR] += p->speed[JDIR] * dt
-    p->coord[KDIR] += p->speed[KDIR] * dt
+    p->coord[IDIR] += p->speed[IDIR] * dt;
+    p->coord[JDIR] += p->speed[JDIR] * dt;
+    p->coord[KDIR] += p->speed[KDIR] * dt;
     } 
 }
 
