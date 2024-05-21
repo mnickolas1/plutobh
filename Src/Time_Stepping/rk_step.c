@@ -174,7 +174,8 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
 /* -- 1e. Advance particles (w/ feedback) by a full step -- */
 
 #if   (PARTICLES == PARTICLES_CR   && PARTICLES_CR_FEEDBACK == YES)   \
-   || (PARTICLES == PARTICLES_DUST && PARTICLES_DUST_FEEDBACK == YES) 
+   || (PARTICLES == PARTICLES_DUST && PARTICLES_DUST_FEEDBACK == YES) \
+   || (PARTICLES == PARTICLES_JETS)
   NVAR_LOOP(nv) TOT_LOOP(k,j,i) Vhalf[nv][k][j][i] += 0.5*d->Vc[nv][k][j][i];
   Vpnt  = d->Vc;  /* Save pointer */
   d->Vc = Vhalf;
@@ -182,6 +183,8 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
   Particles_CR_Update(d, Dts, g_dt, grid);
   #elif PARTICLES == PARTICLES_DUST
   Particles_Dust_Update(d, Dts, g_dt, grid);
+  #elif PARTICLES == PARTICLES_JETS
+  Particles_JETS_Update (d, g_dt);
   #endif
   d->Vc = Vpnt;   /* Restore Pointer */
 #endif  /* PARTICLES_XX_FEEDBACK */
