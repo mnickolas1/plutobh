@@ -44,16 +44,24 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
           grid->dx[KDIR][k]*grid->dx[KDIR][k];
       
       if(r2 < radius2){
-        double p2    = U[k][j][i][MX1]*U[k][j][i][MX1] + 
+        double rho = U[k][j][i][RHO];
+        double p2  = U[k][j][i][MX1]*U[k][j][i][MX1] + 
           U[k][j][i][MX2]*U[k][j][i][MX2] + 
             U[k][j][i][MX3]*U[k][j][i][MX3];
-        double rho_e =  U[k][j][i][ENG] - p2 / 2 / U[k][j][i][RHO];
+        double rho_e =  U[k][j][i][ENG] - p2 / 2 / rho;
+        double e = rho_e / rho;
 
         U[k][j][i][RHO] += p->mass / grid->dV[k][j][i];
         U[k][j][i][MX1] += p->mass * p->speed[IDIR] / grid->dV[k][j][i];
         U[k][j][i][MX2] += p->mass * p->speed[JDIR] / grid->dV[k][j][i];
         U[k][j][i][MX3] += p->mass * p->speed[KDIR] / grid->dV[k][j][i];
-        U[k][j][i][ENG] += rho_e + (p->mass * utherm_0 / grid->dV[k][j][i]) +  ;
+        
+        double rhonew = U[k][j][i][RHO];
+        double p2new  = U[k][j][i][MX1]*U[k][j][i][MX1] + 
+          U[k][j][i][MX2]*U[k][j][i][MX2] + 
+            U[k][j][i][MX3]*U[k][j][i][MX3];
+
+        U[k][j][i][ENG] +=  rhonew * e + utherm_0 * p->mass / grid->dV[k][j][i] + p2new / 2 / rhonew;
         }
       }
     }
