@@ -23,8 +23,9 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
   particleNode *CurNode;
   Particle *p;
   
+  //momentum jets -no thermal injection
   double T = 1.e7;
-  double utherm_0  = T * CONST_kB / (g_gamma - 1) / CONST_mp / 0.6; 
+  double utherm_0  = 0;//T * CONST_kB / (g_gamma - 1) / CONST_mp / 0.6; 
   utherm_0 /= (UNIT_VELOCITY * UNIT_VELOCITY);
 
   PARTICLES_LOOP(CurNode, data->PHead){
@@ -43,11 +44,16 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
           grid->dx[KDIR][k]*grid->dx[KDIR][k];
       
       if(r2 < radius2){
+        double p2    = U[k][j][i][MX1]*U[k][j][i][MX1] + 
+          U[k][j][i][MX2]*U[k][j][i][MX2] + 
+            U[k][j][i][MX3]*U[k][j][i][MX3];
+        double rho_e =  U[k][j][i][ENG] - p2 / 2 / U[k][j][i][RHO];
+
         U[k][j][i][RHO] += p->mass / grid->dV[k][j][i];
         U[k][j][i][MX1] += p->mass * p->speed[IDIR] / grid->dV[k][j][i];
         U[k][j][i][MX2] += p->mass * p->speed[JDIR] / grid->dV[k][j][i];
         U[k][j][i][MX3] += p->mass * p->speed[KDIR] / grid->dV[k][j][i];
-        U[k][j][i][ENG] += p->mass * utherm_0 / grid->dV[k][j][i];
+        U[k][j][i][ENG] += rho_e + (p->mass * utherm_0 / grid->dV[k][j][i]) +  ;
         }
       }
     }
