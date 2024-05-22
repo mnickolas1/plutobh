@@ -61,7 +61,7 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
           U[k][j][i][MX2]*U[k][j][i][MX2] + 
             U[k][j][i][MX3]*U[k][j][i][MX3];
 
-        U[k][j][i][ENG] +=  rhonew * e + utherm_0 * p->mass / grid->dV[k][j][i] + p2new / 2 / rhonew;
+        U[k][j][i][ENG]  = rhonew * e + utherm_0 * p->mass / grid->dV[k][j][i] + p2new / 2 / rhonew;
         }
       }
     }
