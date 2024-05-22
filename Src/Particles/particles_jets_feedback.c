@@ -19,7 +19,7 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
  *********************************************************************** */
 {
   int i,j,k;
-  double x1,x2,x3,r2,radius;
+  double x1,x2,x3,r2,radius2;
   particleNode *CurNode;
   Particle *p;
   
@@ -38,11 +38,11 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
       x3 = grid->x[KDIR][k] - p->coord[KDIR];
       
       r2 = x1*x1 + x2*x2 + x3*x3;
-      radius = grid->dx[IDIR][i]*grid->dx[IDIR][i] + 
+      radius2 = grid->dx[IDIR][i]*grid->dx[IDIR][i] + 
         grid->dx[JDIR][j]*grid->dx[JDIR][j] + 
           grid->dx[KDIR][k]*grid->dx[KDIR][k];
       
-      if(r2 < radius){
+      if(r2 < radius2){
         U[k][j][i][RHO] += p->mass / grid->dV[k][j][i];
         U[k][j][i][MX1] += p->mass * p->speed[IDIR] / grid->dV[k][j][i];
         U[k][j][i][MX2] += p->mass * p->speed[JDIR] / grid->dV[k][j][i];
