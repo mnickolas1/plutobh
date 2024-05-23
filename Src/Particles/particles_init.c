@@ -228,58 +228,49 @@ void Particles_Inject(Data *data, Grid *grid)
   if(Pj * (g_time - p_last_feedback_time) >= Mj * Vj*Vj){
     
     int tot_particles_spawned = 2;
-    if(prank == 0){
-        print ("\n\nJETS: Kicking Particles\n\n"); 
+    print ("\n\nJETS: Kicking Particles\n\n"); 
+    for(int i=0; i<tot_particles_spawned; i++){
+      /* Assign properties to the spawned particles */       
+      srand(time(NULL));
 
-        for(int i=0; i<tot_particles_spawned; i++){
-       
-          /* Assign properties to the spawned particles */       
-          srand(time(NULL));
+      double phi, theta;
 
-          double phi, theta;
-
-          // Generate random angles for phi (azimuthal angle) and theta (polar angle)
-          phi = DEG_TO_RAD(rand() % 360);
-          if(rand() % 2 == 0)
-            theta = DEG_TO_RAD(rand() % 21 - 10);
-          else
-            theta = DEG_TO_RAD(rand() % 21 + 170);
-          // Calculate x, y, and z components
-          double x = cos(phi) * sin(theta);
-          double y = sin(phi) * sin(theta);
-          double z = cos(theta);
-
-          //assign mass
-          p.mass = Mj;
-          //assign pos
-          p.coord[0] = 150;
-          p.coord[1] = 150;
-          p.coord[2] = 300;
-          //assign vel 
-          if(i%2 == 0){
-            p.speed[IDIR] = x*Vj;
-            p.speed[JDIR] = y*Vj;
-            p.speed[KDIR] = z*Vj;
-          }
-
-          if(i%2 == 1){
-            p.speed[IDIR] = -x*Vj;
-            p.speed[JDIR] = -y*Vj;
-            p.speed[KDIR] = -z*Vj;
-          }
-
-          //assign color
-          p.color = -1;
-
-          status = Particles_Insert(&p, data, PARTICLES_CREATE, grid);
-          if (status != TRUE){
-            print ("! Particles_Inject(): error\n");
-            QUIT_PLUTO(1);
-          }  
-        }   
-
-        Particles_SetID(data->PHead);
-    }
+      // Generate random angles for phi (azimuthal angle) and theta (polar angle)
+      phi = DEG_TO_RAD(rand() % 360);
+      if(rand() % 2 == 0)
+        theta = DEG_TO_RAD(rand() % 21 - 10);
+      else
+        theta = DEG_TO_RAD(rand() % 21 + 170);
+      // Calculate x, y, and z components
+      double x = cos(phi) * sin(theta);
+      double y = sin(phi) * sin(theta);
+      double z = cos(theta);
+      //assign mass
+      p.mass = Mj;
+      //assign pos
+      p.coord[0] = 150;
+      p.coord[1] = 150;
+      p.coord[2] = 300;
+      //assign vel 
+      if(i%2 == 0){
+        p.speed[IDIR] = x*Vj;
+        p.speed[JDIR] = y*Vj;
+        p.speed[KDIR] = z*Vj;
+      }
+      if(i%2 == 1){
+        p.speed[IDIR] = -x*Vj;
+        p.speed[JDIR] = -y*Vj;
+        p.speed[KDIR] = -z*Vj;
+      }
+      //assign color
+      p.color = -1;
+      status = Particles_Insert(&p, data, PARTICLES_CREATE, grid);
+      //if (status != TRUE){
+      //  print ("! Particles_Inject(): error\n");
+      //  QUIT_PLUTO(1);
+      //}  
+    }   
+    Particles_SetID(data->PHead);
   }
 #endif
 }
