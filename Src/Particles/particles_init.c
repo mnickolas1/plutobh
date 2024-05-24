@@ -271,6 +271,7 @@ void Particles_Inject(Data *data, Grid *grid)
       //}  
     }   
     Particles_SetID(data->PHead);
+    p_last_feedback_time = g_time;
   }
 #endif
 }
