@@ -207,6 +207,22 @@ void Particles_LP_InitSpectra(Particle* pl)
 }
 #endif
 
+int InjectZone(int i, int j, int k, Grid *grid)
+{
+  int nd;
+  double bhx[3];
+  bhx[0] = 150;
+  bhx[1] = 150;
+  bhx[2] = 300;
+  
+  DIM_LOOP(nd) {  
+      if (bhx[nd] < grid->xbeg[nd] || bhx[nd] >= grid->xend[nd])
+    return 0;
+  }
+  
+  return 1;
+}
+
 /* ********************************************************************* */
 void Particles_Inject(Data *data, Grid *grid)
 /*!
@@ -226,11 +242,13 @@ void Particles_Inject(Data *data, Grid *grid)
   Vj = g_inputParam[VJET]; // code units
 
   if(Pj * (g_time - p_last_feedback_time) >= Mj * Vj*Vj){
-    
-    int tot_particles_spawned = 2;
+
     print ("\n\nJETS: Kicking Particles\n\n"); 
-    for(int i=0; i<tot_particles_spawned; i++){
-      /* Assign properties to the spawned particles */       
+    
+    if(InjectZone(grid)){
+    
+      int tot_particles_spawned = 2;
+            
       srand(time(NULL));
 
       double phi, theta;
@@ -245,31 +263,36 @@ void Particles_Inject(Data *data, Grid *grid)
       double x = cos(phi) * sin(theta);
       double y = sin(phi) * sin(theta);
       double z = cos(theta);
-      //assign mass
-      p.mass = Mj;
-      //assign pos
-      p.coord[0] = 150;
-      p.coord[1] = 150;
-      p.coord[2] = 300;
-      //assign vel 
-      if(i%2 == 0){
-        p.speed[IDIR] = x*Vj;
-        p.speed[JDIR] = y*Vj;
-        p.speed[KDIR] = z*Vj;
-      }
-      if(i%2 == 1){
-        p.speed[IDIR] = -x*Vj;
-        p.speed[JDIR] = -y*Vj;
-        p.speed[KDIR] = -z*Vj;
-      }
-      //assign color
-      p.color = -1;
-      status = Particles_Insert(&p, data, PARTICLES_CREATE, grid);
-      //if (status != TRUE){
-      //  print ("! Particles_Inject(): error\n");
-      //  QUIT_PLUTO(1);
-      //}  
-    }   
+
+      for(int i=0; i<tot_particles_spawned; i++){
+      /* Assign properties to the spawned particles */
+
+        //assign mass
+        p.mass = Mj;
+        //assign pos
+        p.coord[0] = 150;
+        p.coord[1] = 150;
+        p.coord[2] = 300;
+        //assign vel 
+        if(i%2 == 0){
+          p.speed[IDIR] = x*Vj;
+          p.speed[JDIR] = y*Vj;
+          p.speed[KDIR] = z*Vj;
+        }
+        if(i%2 == 1){
+          p.speed[IDIR] = -x*Vj;
+          p.speed[JDIR] = -y*Vj;
+          p.speed[KDIR] = -z*Vj;
+        }
+        //assign color
+        p.color = -1;
+        status = Particles_Insert(&p, data, PARTICLES_CREATE, grid);
+        //if (status != TRUE){
+        //  print ("! Particles_Inject(): error\n");
+        //  QUIT_PLUTO(1);
+        //}  
+      }   
+    }
     Particles_SetID(data->PHead);
     p_last_feedback_time = g_time;
   }
