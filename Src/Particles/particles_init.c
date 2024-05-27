@@ -207,7 +207,7 @@ void Particles_LP_InitSpectra(Particle* pl)
 }
 #endif
 
-int InjectZone(int i, int j, int k, Grid *grid)
+int InjectZone(Grid *grid)
 {
   int nd;
   double bhx[3];
