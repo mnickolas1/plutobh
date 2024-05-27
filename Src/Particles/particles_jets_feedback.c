@@ -19,7 +19,7 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
  *********************************************************************** */
 {
   int i,j,k;
-  double x1,x2,x3,r2,radius2;
+  double xl1,xl2,xl3,xr1,xr2,xr3,p1,p2,p3;
   particleNode *CurNode;
   Particle *p;
   
@@ -33,17 +33,20 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
     
     if(p->color == 1){
 
-    DOM_LOOP(k,j,i){
-      x1 = grid->x[IDIR][i] - p->coord[IDIR];
-      x2 = grid->x[JDIR][j] - p->coord[JDIR];
-      x3 = grid->x[KDIR][k] - p->coord[KDIR];
+    TOT_LOOP(k,j,i){
+      xl1 = grid->xl_glob[IDIR][i];   
+      xl2 = grid->xl_glob[JDIR][j];  
+      xl3 = grid->xl_glob[KDIR][k];
+
+      xr1 = grid->xr_glob[IDIR][i];   
+      xr2 = grid->xr_glob[JDIR][j];  
+      xr3 = grid->xr_glob[KDIR][k];
+
+      p1 = p->coord[IDIR];
+      p2 = p->coord[JDIR];
+      p3 = p->coord[KDIR];
       
-      r2 = x1*x1 + x2*x2 + x3*x3;
-      radius2 = grid->dx[IDIR][i]*grid->dx[IDIR][i] + 
-        grid->dx[JDIR][j]*grid->dx[JDIR][j] + 
-          grid->dx[KDIR][k]*grid->dx[KDIR][k];
-      
-      if(r2 < radius2){
+      if((p1 > xl1) && (p1 < xr1) && (p2 > xl2) && (p2 < xr2) && (p3 > xl3) && (p3 < xr3)){
         double rho = U[k][j][i][RHO];
         double p2  = U[k][j][i][MX1]*U[k][j][i][MX1] + 
           U[k][j][i][MX2]*U[k][j][i][MX2] + 
