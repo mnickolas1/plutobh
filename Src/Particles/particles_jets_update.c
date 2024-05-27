@@ -48,7 +48,7 @@ void Particles_JETS_Color(Data *data)
 
       if(r2 > Radius*Radius){
         p->color = 1;
-        printLog("\n\nJETS: Destroying Particles\n\n");
+        printLog("\n\n (Time: %f) JETS: Destroying Particles\n\n", %g_time);
         }
     } 
 
