@@ -34,13 +34,13 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
     if(p->color == 1){
 
     TOT_LOOP(k,j,i){
-      xl1 = grid->xl_glob[IDIR][i];   
-      xl2 = grid->xl_glob[JDIR][j];  
-      xl3 = grid->xl_glob[KDIR][k];
+      xl1 = grid->xl[IDIR][i];   
+      xl2 = grid->xl[JDIR][j];  
+      xl3 = grid->xl[KDIR][k];
 
-      xr1 = grid->xr_glob[IDIR][i];   
-      xr2 = grid->xr_glob[JDIR][j];  
-      xr3 = grid->xr_glob[KDIR][k];
+      xr1 = grid->xr[IDIR][i];   
+      xr2 = grid->xr[JDIR][j];  
+      xr3 = grid->xr[KDIR][k];
 
       p1 = p->coord[IDIR];
       p2 = p->coord[JDIR];
