@@ -433,7 +433,7 @@ int     Particles_LocateCell(double *, int *, Grid *);
 
 #if PARTICLES == PARTICLES_JETS
 int     Particles_JETS_Zone(double *x, Grid *grid);
-void    Particles_JETS_Update(Data *data, double dt);
+void    Particles_JETS_Update(Data *data, double dt, Grid *grid);
 void    Particles_JETS_Color(Data *data);
 void    Particles_JETS_Destroy(Data *data, Grid *grid);
 void    Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid);

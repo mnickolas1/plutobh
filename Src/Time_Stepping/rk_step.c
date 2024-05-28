@@ -330,6 +330,7 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
   Particles_Inject(d,grid);
   #if PARTICLES == PARTICLES_JETS
   Particles_JETS_Color(d);
+  Particles_JETS_Destroy(d, grid);
   #endif
 #endif
 

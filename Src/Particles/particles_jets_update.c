@@ -19,7 +19,7 @@ int Particles_JETS_Zone(double *x, Grid *grid)
 }
 
 /* ********************************************************************* */
-void Particles_JETS_Update(Data *data, double dt)
+void Particles_JETS_Update(Data *data, double dt, Grid *grid)
 
 /* *********************************************************************** */
 {
@@ -35,6 +35,9 @@ void Particles_JETS_Update(Data *data, double dt)
     p->coord[JDIR] += p->speed[JDIR] * dt;
     p->coord[KDIR] += p->speed[KDIR] * dt;
     } 
+
+  Particles_Boundary(data, grid);
+  Particles_BoundaryExchange(data, grid);
 }
 
 /* ********************************************************************* */
@@ -79,17 +82,4 @@ void Particles_JETS_Destroy(Data *data, Grid *grid)
       if (p->color == 2) Particles_Destroy (curr,data);
       curr = next;
   }
-  
-  curr = data->PHead;
-  
-  while (curr != NULL){
-      p    = &(curr->p);  
-      next = curr->next;
-      if (!Particles_JETS_Zone(p->coord, grid)){
-        Particles_Destroy (curr,data);
-      } 
-      
-      curr = next;
-  }
-
 }
