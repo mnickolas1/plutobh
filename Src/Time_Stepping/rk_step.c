@@ -184,7 +184,7 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
   #elif PARTICLES == PARTICLES_DUST
   Particles_Dust_Update(d, Dts, g_dt, grid);
   #elif PARTICLES == PARTICLES_JETS
-  Particles_JETS_Update (d, g_dt);
+  Particles_JETS_Update (d, g_dt, grid);
   #endif
   d->Vc = Vpnt;   /* Restore Pointer */
 #endif  /* PARTICLES_XX_FEEDBACK */
