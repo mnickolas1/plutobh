@@ -29,7 +29,7 @@ void Particles_JETS_Update(Data *data, double dt, Grid *grid)
   PARTICLES_LOOP(CurNode, data->PHead){
     p = &(CurNode->p);
     
-    if(p->color > 0) return;
+    if(p->color > 0) continue;
 
     p->coord[IDIR] += p->speed[IDIR] * dt;
     p->coord[JDIR] += p->speed[JDIR] * dt;
