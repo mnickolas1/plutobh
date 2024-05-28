@@ -207,22 +207,6 @@ void Particles_LP_InitSpectra(Particle* pl)
 }
 #endif
 
-int InjectZone(Grid *grid)
-{
-  int nd;
-  double bhx[3];
-  bhx[0] = 150;
-  bhx[1] = 150;
-  bhx[2] = 300;
-  
-  DIM_LOOP(nd) {  
-      if (bhx[nd] < grid->xbeg[nd] || bhx[nd] >= grid->xend[nd])
-    return 0;
-  }
-  
-  return 1;
-}
-
 /* ********************************************************************* */
 void Particles_Inject(Data *data, Grid *grid)
 /*!
