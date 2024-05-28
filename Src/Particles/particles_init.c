@@ -220,6 +220,11 @@ void Particles_Inject(Data *data, Grid *grid)
   double Pj, Mj, Vj;
   int status;
   Particle p; 
+
+  double bhx[3];
+  bhx[0] = 150;
+  bhx[1] = 150;
+  bhx[2] = 300;
  
   Pj = g_inputParam[PJET] / (UNIT_DENSITY*pow(UNIT_LENGTH,2)*pow(UNIT_VELOCITY,3));
   Mj = g_inputParam[MJET]; // code units
@@ -229,7 +234,7 @@ void Particles_Inject(Data *data, Grid *grid)
 
     print ("\n\nJETS: Kicking Particles\n\n"); 
     
-    if(InjectZone(grid)){
+    if(Particles_JETS_Zone(bhx, grid)){
     
       int tot_particles_spawned = 2;
             

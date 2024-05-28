@@ -432,7 +432,7 @@ void    Particles_LoadUniform(int, int, double *, double *, double *);
 int     Particles_LocateCell(double *, int *, Grid *);
 
 #if PARTICLES == PARTICLES_JETS
-int     InjectZone(Grid *grid);
+int     Particles_JETS_Zone(double *x, Grid *grid);
 void    Particles_JETS_Update(Data *data, double dt);
 void    Particles_JETS_Color(Data *data);
 void    Particles_JETS_Destroy(Data *data, Grid *grid);

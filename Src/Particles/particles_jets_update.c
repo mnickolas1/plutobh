@@ -7,16 +7,11 @@
 /* ///////////////////////////////////////////////////////////////////// */
 #include "pluto.h"
 
-int InjectZone(Grid *grid)
+int Particles_JETS_Zone(double *x, Grid *grid)
 {
   int nd;
-  double bhx[3];
-  bhx[0] = 150;
-  bhx[1] = 150;
-  bhx[2] = 300;
-  
   DIM_LOOP(nd) {  
-      if (bhx[nd] < grid->xbeg[nd] || bhx[nd] >= grid->xend[nd])
+      if (x[nd] < grid->xbeg[nd] || x[nd] >= grid->xend[nd])
     return 0;
   }
   
@@ -81,7 +76,20 @@ void Particles_JETS_Destroy(Data *data, Grid *grid)
   while (curr != NULL){
       p    = &(curr->p);  
       next = curr->next; 
-      if (p->color == 2 || !InjectZone(grid)) Particles_Destroy (curr,d);
+      if (p->color == 2) Particles_Destroy (curr,data);
       curr = next;
   }
+  
+  curr = data->PHead;
+  
+  while (curr != NULL){
+      p    = &(curr->p);  
+      next = curr->next;
+      if (!Particles_JETS_Zone(p->coord, grid)){
+        Particles_Destroy (curr,data);
+      } 
+      
+      curr = next;
+  }
+
 }
