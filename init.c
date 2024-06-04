@@ -23,7 +23,7 @@ void Init (double *v, double x1, double x2, double x3)
 {
  //Initial conditions for jet
   
-  v[RHO] = 6.e-26 / UNIT_DENSITY;
+  v[RHO] = 3.e-26 / UNIT_DENSITY;
   
   v[VX1] = 0.0;
   v[VX2] = 0.0;
