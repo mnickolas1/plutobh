@@ -23,10 +23,10 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
   particleNode *CurNode;
   Particle *p;
   
-  //momentum jets -no thermal injection
-  double T = 1.e7;
-  double utherm_0  = 0;//T * CONST_kB / (g_gamma - 1) / CONST_mp / 0.6; 
-  utherm_0 /= (UNIT_VELOCITY * UNIT_VELOCITY);
+  /*energy jets*/
+  double Mj = g_inputParam[MJET]; // code units
+  double Vj = g_inputParam[VJET]; // code units
+  double Fkin = 1. / 2. * Mj * Vj * Vj; 
 
   PARTICLES_LOOP(CurNode, data->PHead){
     p = &(CurNode->p);
@@ -54,8 +54,27 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
         double rho_e =  U[k][j][i][ENG] - p2 / 2 / rho;
         double e = rho_e / rho;
 
+        /*update mass*/
         U[k][j][i][RHO] += p->mass / grid->dV[k][j][i];
-        U[k][j][i][MX1] += p->mass * p->speed[IDIR] / grid->dV[k][j][i];
+        double rhonew = U[k][j][i][RHO];
+        /*update energy*/
+        U[k][j][i][ENG] += (rhonew - rho) * e  + Fkin / grid->dV[k][j][i];
+        /*update momentum*/
+        double kick_vector[3], s2, pj;
+        s2 = sqrt(p->speed[IDIR]*p->speed[IDIR] + 
+          p->speed[JDIR]*p->speed[JDIR] + 
+            p->speed[KDIR]*p->speed[KDIR]);
+        kick_vector[0] = p->speed[IDIR]/s2;
+        kick_vector[1] = p->speed[JDIR]/s2;
+        kick_vector[2] = p->speed[KDIR]/s2;
+
+
+        U[k][j][i][MX1] += kick_vector[0] * pj;
+        U[k][j][i][MX2] += kick_vector[1] * pj;
+        U[k][j][i][MX3] += kick_vector[2] * pj;
+
+        /*momentum jets*/
+        /*U[k][j][i][MX1] += p->mass * p->speed[IDIR] / grid->dV[k][j][i];
         U[k][j][i][MX2] += p->mass * p->speed[JDIR] / grid->dV[k][j][i];
         U[k][j][i][MX3] += p->mass * p->speed[KDIR] / grid->dV[k][j][i];
         
@@ -64,7 +83,7 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
           U[k][j][i][MX2]*U[k][j][i][MX2] + 
             U[k][j][i][MX3]*U[k][j][i][MX3];
 
-        U[k][j][i][ENG]  = rhonew * e + utherm_0 * p->mass / grid->dV[k][j][i] + p2new / 2 / rhonew;
+        U[k][j][i][ENG]  = rhonew * e  + p2new / 2 / rhonew;*/
         }
       }
     }
