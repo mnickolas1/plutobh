@@ -230,7 +230,7 @@ void Particles_Inject(Data *data, Grid *grid)
   Mj = g_inputParam[MJET]; // code units
   Vj = g_inputParam[VJET]; // code units
 
-  if(Pj * (g_time - p_last_feedback_time) >= Mj * Vj*Vj){
+  if(Pj * (g_time) >= p_feedback_count * Mj * Vj*Vj){
 
     print ("\n\nJETS: Kicking Particles\n\n"); 
     
@@ -283,7 +283,7 @@ void Particles_Inject(Data *data, Grid *grid)
       }   
     }
     Particles_SetID(data->PHead);
-    p_last_feedback_time = g_time;
+    p_feedback_count++;
   }
 #endif
 }

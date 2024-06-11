@@ -182,6 +182,6 @@ double g_inputParam[32]; /**< Array containing the user-defined parameters.
  #endif
  
 #if PARTICLES == PARTICLES_JETS
-  double p_last_feedback_time = 0;  
+  double p_feedback_count = 1;  
 #endif
 #endif	
