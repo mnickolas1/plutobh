@@ -24,8 +24,8 @@
 
 /* [Beg] user-defined constants (do not change this line) */
 
-#define  UNIT_DENSITY                   6.8e-26
-#define  UNIT_LENGTH                    3.e21
+#define  UNIT_DENSITY                   6.768e-26
+#define  UNIT_LENGTH                    3.086e21 
 #define  UNIT_VELOCITY                  1.e5
 
 /* [End] user-defined constants (do not change this line) */
