@@ -68,7 +68,7 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
         kick_vector[1] = p->speed[JDIR]/s2;
         kick_vector[2] = p->speed[KDIR]/s2;
         
-        pj = sqrt(2 * rhonew * (U[k][j][i][ENG] - rhonew * e)) - p2; 
+        pj = sqrt(2 * rhonew * (U[k][j][i][ENG] - rhonew * e)) - sqrt(p2); 
 
         U[k][j][i][MX1] += kick_vector[0] * pj;
         U[k][j][i][MX2] += kick_vector[1] * pj;
