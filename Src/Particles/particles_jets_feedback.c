@@ -46,7 +46,7 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
       p2 = p->coord[JDIR];
       p3 = p->coord[KDIR];
       
-      if((p1 > xl1) && (p1 < xr1) && (p2 > xl2) && (p2 < xr2) && (p3 > xl3) && (p3 < xr3)){
+      if((p1 > xl1) && (p1 <= xr1) && (p2 > xl2) && (p2 <= xr2) && (p3 > xl3) && (p3 <= xr3)){
         double rho = U[k][j][i][RHO];
         double p2  = U[k][j][i][MX1]*U[k][j][i][MX1] + 
           U[k][j][i][MX2]*U[k][j][i][MX2] + 
