@@ -232,7 +232,7 @@ void Particles_Inject(Data *data, Grid *grid)
 
   if(Pj * (g_time) >= p_feedback_count * Mj * Vj*Vj){
 
-    print ("\n\nJETS: Kicking Particles\n\n"); 
+    print ("\nJETS: Kicking Particles -> FeedbackCount:%d\n\n", p_feedback_count); 
     
     if(Particles_JETS_Zone(bhx, grid)){
     
