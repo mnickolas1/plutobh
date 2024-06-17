@@ -27,6 +27,8 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
   double Mj = g_inputParam[MJET]; // code units
   double Vj = g_inputParam[VJET]; // code units
   double Fkin = 1. / 2. * Mj * Vj * Vj; 
+  double u    = pow(10,7) * CONST_kB / (g_gamma - 1) / CONST_mp / 0.6 / 
+    (UNIT_VELOCITY * UNIT_VELOCITY);
 
   PARTICLES_LOOP(CurNode, data->PHead){
     p = &(CurNode->p);
@@ -58,7 +60,7 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
           U[k][j][i][RHO] += p->mass / grid->dV[k][j][i];
           double rhonew = U[k][j][i][RHO];
           /*update energy*/
-          U[k][j][i][ENG] += /*(rhonew - rho) * e  +*/ Fkin / grid->dV[k][j][i];
+          U[k][j][i][ENG] += (rhonew - rho) * u  + Fkin / grid->dV[k][j][i];
           /*update momentum*/
           double kick_vector[3], s2, pj;
           s2 = sqrt(p->speed[IDIR]*p->speed[IDIR] + 
@@ -68,7 +70,7 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
           kick_vector[1] = p->speed[JDIR]/s2;
           kick_vector[2] = p->speed[KDIR]/s2;
         
-          pj = sqrt(2 * rhonew * (U[k][j][i][ENG] - rho_e /*rhonew * e*/)) - sqrt(p2); 
+          pj = sqrt(2 * rhonew * (U[k][j][i][ENG] - rho_e - (rhonew-rho) * u)) - sqrt(p2); 
 
           U[k][j][i][MX1] += kick_vector[0] * pj;
           U[k][j][i][MX2] += kick_vector[1] * pj;
