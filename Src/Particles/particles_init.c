@@ -259,9 +259,9 @@ void Particles_Inject(Data *data, Grid *grid)
         //assign mass
         p.mass = Mj;
         //assign pos
-        p.coord[0] = 150;
-        p.coord[1] = 150;
-        p.coord[2] = 300;
+        p.coord[0] = bhx[0];
+        p.coord[1] = bhx[1];
+        p.coord[2] = bhx[2];
         //assign vel 
         if(i%2 == 0){
           p.speed[IDIR] = x*Vj;
