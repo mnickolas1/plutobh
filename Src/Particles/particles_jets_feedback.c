@@ -18,37 +18,55 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
  * 
  *********************************************************************** */
 {
-  int i,j,k;
-  double xl1,xl2,xl3,xr1,xr2,xr3,p1,p2,p3;
+  int i,j,k, count = 0, count_all = 0;
+  double *x1,*x2,*x3,p1,p2,p3;
   particleNode *CurNode;
   Particle *p;
   
   /*energy jets*/
+  double r0 = 10;
   double Mj = g_inputParam[MJET]; // code units
   double Vj = g_inputParam[VJET]; // code units
   double Fkin = 1. / 2. * Mj * Vj * Vj; 
   double u    = pow(10,7) * CONST_kB / (g_gamma - 1) / CONST_mp / 0.6 / 
     (UNIT_VELOCITY * UNIT_VELOCITY);
 
+  x1 = grid->x[IDIR];
+  x2 = grid->x[JDIR];
+  x3 = grid->x[KDIR];
+
   PARTICLES_LOOP(CurNode, data->PHead){
     p = &(CurNode->p);
     
-    if(p->color == 1){
+    if(p->color == 1){ 
+      p1 = p->coord[IDIR];
+      p2 = p->coord[JDIR];
+      p3 = p->coord[KDIR];
 
       TOT_LOOP(k,j,i){
-        xl1 = grid->xl[IDIR][i];   
-        xl2 = grid->xl[JDIR][j];  
-        xl3 = grid->xl[KDIR][k];
-
-        xr1 = grid->xr[IDIR][i];   
-        xr2 = grid->xr[JDIR][j];  
-        xr3 = grid->xr[KDIR][k];
-
-        p1 = p->coord[IDIR];
-        p2 = p->coord[JDIR];
-        p3 = p->coord[KDIR];
+        vx = x1[i] - p1;
+        vy = x2[j] - p2;
+        vz = x3[k] - p3;
+        
+        r = sqrt(vx*vx + vy*vy + vz*vz);
       
-        if((p1 > xl1) && (p1 <= xr1) && (p2 > xl2) && (p2 <= xr2) && (p3 > xl3) && (p3 <= xr3)){
+        if(r < r0){
+          count++;
+        }
+      }
+
+      MPI_Allreduce(&count, &count_all, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
+      MPI_Barrier(MPI_COMM_WORLD);  
+         
+      TOT_LOOP(k,j,i){ 
+        vx = x1[i] - p1;
+        vy = x2[j] - p2;
+        vz = x3[k] - p3;
+        
+        r = sqrt(vx*vx + vy*vy + vz*vz);
+      
+        if(r < r0){
+
           double rho = U[k][j][i][RHO];
           double p2  = U[k][j][i][MX1]*U[k][j][i][MX1] + 
             U[k][j][i][MX2]*U[k][j][i][MX2] + 
@@ -57,10 +75,10 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
           double e = rho_e / rho;
 
           /*update mass*/
-          U[k][j][i][RHO] += p->mass / grid->dV[k][j][i];
+          U[k][j][i][RHO] += p->mass / grid->dV[k][j][i] / count_all;
           double rhonew = U[k][j][i][RHO];
           /*update energy*/
-          U[k][j][i][ENG] += (rhonew - rho) * u  + Fkin / grid->dV[k][j][i];
+          U[k][j][i][ENG] += /*(rhonew - rho) * u  +*/ Fkin / grid->dV[k][j][i] / count_all;
           /*update momentum*/
           double kick_vector[3], s2, pj;
           s2 = sqrt(p->speed[IDIR]*p->speed[IDIR] + 
@@ -70,7 +88,7 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
           kick_vector[1] = p->speed[JDIR]/s2;
           kick_vector[2] = p->speed[KDIR]/s2;
         
-          pj = sqrt(2 * rhonew * (U[k][j][i][ENG] - rho_e - (rhonew-rho) * u)) - sqrt(p2); 
+          pj = sqrt(2 * rhonew * (U[k][j][i][ENG] - rho_e /*- (rhonew-rho) * u*/)) - sqrt(p2); 
 
           U[k][j][i][MX1] += kick_vector[0] * pj;
           U[k][j][i][MX2] += kick_vector[1] * pj;
