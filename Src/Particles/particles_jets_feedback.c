@@ -19,7 +19,7 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
  *********************************************************************** */
 {
   int i,j,k, count = 0, count_all = 0;
-  double *x1,*x2,*x3,p1,p2,p3;
+  double *x1,*x2,*x3,p1,p2,p3,vx,vy,vz,r;
   particleNode *CurNode;
   Particle *p;
   
