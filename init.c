@@ -12,6 +12,7 @@
 */
 /* ///////////////////////////////////////////////////////////////////// */
 #include "pluto.h"
+#define DEG_TO_RAD(deg) ((deg) * M_PI / 180.0)
 
 /* ********************************************************************* */
 void Init (double *v, double x1, double x2, double x3)
@@ -65,4 +66,98 @@ void UserDefBoundary (const Data *d, RBox *box, int side, Grid *grid)
  *
  *********************************************************************** */
 { 
+  int i, j, k, count = 0, count_all = 0;
+  double *x1, *x2, *x3, r, r0;
+  
+  /*jet axis and opening angle*/    
+
+  /*positive and negative jet axes (no need to be normalized) */
+  double pos_z_axis[3] = {0, 0, 1};
+  double neg_z_axis[3] = {0, 0, -1};      
+  /*jet angle*/
+  double theta = DEG_TO_RAD(10);
+  double vx, vy, vz, pos_z_angle, neg_z_angle;
+  /*jet parameters*/
+  double Pj = g_inputParam[PJET] / (UNIT_DENSITY*pow(UNIT_LENGTH,2)*pow(UNIT_VELOCITY,3));
+  double Vj = g_inputParam[VJET]; // code units 
+  double Mj = Pj * g_dt / (Vj*Vj);
+  double Fkin = 1. / 2. * Mj * Vj * Vj;
+  
+  x1 = grid->x[IDIR];
+  x2 = grid->x[JDIR];
+  x3 = grid->x[KDIR];
+  if (side == 0){
+    r0 = 10.;
+    DOM_LOOP(k,j,i){
+      vx = x1[i] - 150;
+      vy = x2[j] - 150;
+      vz = x3[k] - 300;
+      r = sqrt(vx*vx + vy*vy + vz*vz);
+      if (r <= r0){
+      
+        pos_z_angle = acos((vx*pos_z_axis[0] + vy*pos_z_axis[1] + vz*pos_z_axis[2]) / 
+                  (sqrt(pow(vx, 2) + pow(vy, 2) + pow(vz, 2)) * sqrt(pow(pos_z_axis[0], 2) + pow(pos_z_axis[1], 2) + pow(pos_z_axis[2], 2))));
+        neg_z_angle = acos((vx*neg_z_axis[0] + vy*neg_z_axis[1] + vz*neg_z_axis[2]) / 
+                  (sqrt(pow(vx, 2) + pow(vy, 2) + pow(vz, 2)) * sqrt(pow(neg_z_axis[0], 2) + pow(neg_z_axis[1], 2) + pow(neg_z_axis[2], 2))));
+                  
+        if((pos_z_angle < theta) || (neg_z_angle < theta))
+          count ++;
+      }
+    }
+    
+    MPI_Allreduce(&count, &count_all, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
+    MPI_Barrier(MPI_COMM_WORLD);  
+    
+    TOT_LOOP(k,j,i){
+      vx = x1[i] - 150;
+      vy = x2[j] - 150;
+      vz = x3[k] - 300;
+      r = sqrt(vx*vx + vy*vy + vz*vz);
+      if (r <= r0){
+      
+        pos_z_angle = acos((vx*pos_z_axis[0] + vy*pos_z_axis[1] + vz*pos_z_axis[2]) / 
+                  (sqrt(pow(vx, 2) + pow(vy, 2) + pow(vz, 2)) * sqrt(pow(pos_z_axis[0], 2) + pow(pos_z_axis[1], 2) + pow(pos_z_axis[2], 2))));
+        neg_z_angle = acos((vx*neg_z_axis[0] + vy*neg_z_axis[1] + vz*neg_z_axis[2]) / 
+                  (sqrt(pow(vx, 2) + pow(vy, 2) + pow(vz, 2)) * sqrt(pow(neg_z_axis[0], 2) + pow(neg_z_axis[1], 2) + pow(neg_z_axis[2], 2))));
+                  
+        if((pos_z_angle <= theta) || (neg_z_angle <= theta)){
+        
+          Data_Arr U = d->Uc;
+        
+          double rho = U[k][j][i][RHO];
+          double p2  = U[k][j][i][MX1]*U[k][j][i][MX1] + 
+            U[k][j][i][MX2]*U[k][j][i][MX2] + 
+              U[k][j][i][MX3]*U[k][j][i][MX3];
+          double rho_e =  U[k][j][i][ENG] - p2 / 2 / rho;
+        
+          /*update mass*/
+          U[k][j][i][RHO] += Mj / grid->dV[k][j][i] / count_all;
+          double rhonew = U[k][j][i][RHO];
+      
+          /*update energy*/
+          U[k][j][i][ENG] += Fkin / grid->dV[k][j][i] / count_all;
+        
+          /*update momentum*/
+          double kick_vector[3], pj;
+        
+          kick_vector[0] = vx/r;
+          kick_vector[1] = vy/r;
+          kick_vector[2] = vz/r;
+        
+          pj = sqrt(2 * rhonew * (U[k][j][i][ENG] - rho_e)) - sqrt(p2); 
+
+          U[k][j][i][MX1] += kick_vector[0] * pj;
+          U[k][j][i][MX2] += kick_vector[1] * pj;
+          U[k][j][i][MX3] += kick_vector[2] * pj;
+          
+          //d->Vc[RHO][k][j][i] += Mj / grid->dV[k][j][i] / count_all;
+          //d->Vc[VX1][k][j][i] += Mj / grid->dV[k][j][i] / count_all * vx / r * Vj;
+          //d->Vc[VX2][k][j][i] += Mj / grid->dV[k][j][i] / count_all * vy / r * Vj;
+          //d->Vc[VX3][k][j][i] += Mj / grid->dV[k][j][i] / count_all * vz / r * Vj;
+          //d->Vc[PRS][k][j][i] += 0;
+          //d->flag[k][j][i] |= FLAG_INTERNAL_BOUNDARY;
+        }
+      }
+    }
+  }
 }

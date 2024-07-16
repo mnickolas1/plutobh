@@ -260,10 +260,6 @@ extern long int p_nparticles;
 extern long int p_idCounter;
 extern int p_nrestart;
 
-#if PARTICLES == PARTICLES_JETS
-extern int p_feedback_count; 
-#endif
-
 /* *********************************************************************
     Structure definitions
    ********************************************************************* */
@@ -336,20 +332,6 @@ typedef struct Particle_{
   uint32_t id;                      /**< Particle id. Numbering is sequential for each rank */
 
   char shkflag;
-} Particle;
-#endif
-
-#if PARTICLES == PARTICLES_JETS
-typedef struct Particle_{
-  double   coord[3];     /**< Particle coordinates */
-  double   speed[3];     /**< Particle velocity */
-  double   coord_old[3]; /**< Particle coordinates at previous time level */
-  double   speed_old[3]; /**< Particles velocity at previous time level */
-  double   mass;         /**< Mass density of a single particle         */
-  float    tinj;         /**< Particle injection time */  
-  float    color;        /**< User-supplied real number to distinguish particles */
-  int      cell[3];      /**< Indices (i,j,k) of the cell hosting the particle */
-  uint32_t id;           /**< Particle id. */
 } Particle;
 #endif
 
@@ -430,14 +412,6 @@ void    Particles_LoadRandom(double *xbeg, double *xend,
 void    Particles_LoadUniform(int, int, double *, double *, double *);
 
 int     Particles_LocateCell(double *, int *, Grid *);
-
-#if PARTICLES == PARTICLES_JETS
-int     Particles_JETS_Zone(double *x, Grid *grid);
-void    Particles_JETS_Update(Data *data, double dt, Grid *grid);
-void    Particles_JETS_Color(Data *data);
-void    Particles_JETS_Destroy(Data *data, Grid *grid);
-void    Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid);
-#endif
 
 #if PARTICLES == PARTICLES_LP
 void    Particles_LP_Update (Data *, timeStep *, double, Grid *);

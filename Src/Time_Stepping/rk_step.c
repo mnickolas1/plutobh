@@ -111,7 +111,7 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
   RingAverageCons(d, grid);
   ConsToPrim3D (d->Uc, d->Vc, d->flag, &box);
   #endif
-  Boundary (d, ALL_DIR, grid);
+  //Boundary (d, ALL_DIR, grid);
   #if (SHOCK_FLATTENING == MULTID) || (ENTROPY_SWITCH) 
   FlagShock (d, grid);
   #endif
@@ -147,6 +147,7 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
 
 /* CheckData (d, grid, "Before Predictor"); */
   UpdateStage(d, d->Uc, d->Vs, NULL, g_dt, Dts, grid);
+  Boundary (d, ALL_DIR, grid);
 
   #if RING_AVERAGE > 1
   RingAverageCons(d, grid);
@@ -174,8 +175,7 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
 /* -- 1e. Advance particles (w/ feedback) by a full step -- */
 
 #if   (PARTICLES == PARTICLES_CR   && PARTICLES_CR_FEEDBACK == YES)   \
-   || (PARTICLES == PARTICLES_DUST && PARTICLES_DUST_FEEDBACK == YES) \
-   || (PARTICLES == PARTICLES_JETS)
+   || (PARTICLES == PARTICLES_DUST && PARTICLES_DUST_FEEDBACK == YES) 
   NVAR_LOOP(nv) TOT_LOOP(k,j,i) Vhalf[nv][k][j][i] += 0.5*d->Vc[nv][k][j][i];
   Vpnt  = d->Vc;  /* Save pointer */
   d->Vc = Vhalf;
@@ -183,8 +183,6 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
   Particles_CR_Update(d, Dts, g_dt, grid);
   #elif PARTICLES == PARTICLES_DUST
   Particles_Dust_Update(d, Dts, g_dt, grid);
-  #elif PARTICLES == PARTICLES_JETS
-  Particles_JETS_Update (d, g_dt, grid);
   #endif
   d->Vc = Vpnt;   /* Restore Pointer */
 #endif  /* PARTICLES_XX_FEEDBACK */
@@ -198,7 +196,7 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
 /* -- 2a. Set boundary conditions -- */
 
   g_intStage = 2;
-  Boundary (d, ALL_DIR, grid);
+  //Boundary (d, ALL_DIR, grid);
 
 /* -- 2b. Advance paticles & solution array -- */
 
@@ -206,6 +204,7 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
   Particles_LP_Update (d, Dts, g_dt, grid);
   #endif
   UpdateStage(d, d->Uc, d->Vs, NULL, g_dt, Dts, grid);
+  Boundary (d, ALL_DIR, grid);
 
   #if RADIATION && !RADIATION_IMEX_SSP2
   ConsToPrim3D (d->Uc, d->Vc, d->flag, &box);
@@ -328,10 +327,6 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
   Particles_LP_UpdateSpectra (d, g_dt, grid);
   #endif
   Particles_Inject(d,grid);
-  #if PARTICLES == PARTICLES_JETS
-  Particles_JETS_Color(d);
-  Particles_JETS_Destroy(d, grid);
-  #endif
 #endif
 
   return 0; /* -- step has been achieved, return success -- */

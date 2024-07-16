@@ -1,5 +1,0 @@
-# ----------------------------------------------------------------------
-# Include Jet particles source files
-# ----------------------------------------------------------------------
-
-OBJ += particles_jets_feedback.o particles_jets_update.o          

@@ -350,9 +350,6 @@ CheckNaN (stateR->v, nbeg, nend, "StateR->v");
   RBoxDefine(IBEG, IEND, JBEG, JEND, KBEG, KEND, CENTER, &sweepBox);
   Particles_Dust_ConservativeFeedback (Uc, d->Fdust, dt, &sweepBox);
   #endif
-  #if PARTICLES == PARTICLES_JETS
-  Particles_JETS_Feedback(Uc, d, grid);
-  #endif
 #endif
 
 /* -------------------------------------------------------------------

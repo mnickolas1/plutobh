@@ -18,8 +18,6 @@
 /* ///////////////////////////////////////////////////////////////////// */
 #include "pluto.h"
 
-#define DEG_TO_RAD(deg) ((deg) * M_PI / 180.0)
-
 /* ********************************************************************* */
 void Particles_Init(Data *d, Grid *grid)
 /*!
@@ -216,76 +214,6 @@ void Particles_Inject(Data *data, Grid *grid)
  *  \param [in]  grid    Pointer to the PLUTO grid structure.
  *********************************************************************** */
 {
-#if PARTICLES == PARTICLES_JETS
-  double Pj, Mj, Vj;
-  int status;
-  Particle p; 
-
-  double bhx[3];
-  bhx[0] = 150;
-  bhx[1] = 150;
-  bhx[2] = 300;
- 
-  Pj = g_inputParam[PJET] / (UNIT_DENSITY*pow(UNIT_LENGTH,2)*pow(UNIT_VELOCITY,3));
-  Mj = g_inputParam[MJET]; // code units
-  Vj = g_inputParam[VJET]; // code units
-
-  if(Pj * (g_time) >= p_feedback_count * Mj * Vj*Vj){
-
-    print ("\nJETS: Kicking Particles -> FeedbackCount:%d\n\n", p_feedback_count); 
-    
-    if(Particles_JETS_Zone(bhx, grid)){
-    
-      int tot_particles_spawned = 2;
-            
-      srand(time(NULL));
-
-      double phi, theta;
-
-      // Generate random angles for phi (azimuthal angle) and theta (polar angle)
-      phi = DEG_TO_RAD(rand() % 360);
-      if(rand() % 2 == 0)
-        theta = DEG_TO_RAD(rand() % 21 - 10);
-      else
-        theta = DEG_TO_RAD(rand() % 21 + 170);
-      // Calculate x, y, and z components
-      double x = cos(phi) * sin(theta);
-      double y = sin(phi) * sin(theta);
-      double z = cos(theta);
-
-      for(int i=0; i<tot_particles_spawned; i++){
-      /* Assign properties to the spawned particles */
-
-        //assign mass
-        p.mass = Mj;
-        //assign pos
-        p.coord[0] = bhx[0];
-        p.coord[1] = bhx[1];
-        p.coord[2] = bhx[2];
-        //assign vel 
-        if(i%2 == 0){
-          p.speed[IDIR] = x*Vj;
-          p.speed[JDIR] = y*Vj;
-          p.speed[KDIR] = z*Vj;
-        }
-        if(i%2 == 1){
-          p.speed[IDIR] = -x*Vj;
-          p.speed[JDIR] = -y*Vj;
-          p.speed[KDIR] = -z*Vj;
-        }
-        //assign color
-        p.color = -1;
-        status = Particles_Insert(&p, data, PARTICLES_CREATE, grid);
-        //if (status != TRUE){
-        //  print ("! Particles_Inject(): error\n");
-        //  QUIT_PLUTO(1);
-        //}  
-      }   
-    }
-    Particles_SetID(data->PHead);
-    p_feedback_count++;
-  }
-#endif
 }
 
 /* ********************************************************************* */

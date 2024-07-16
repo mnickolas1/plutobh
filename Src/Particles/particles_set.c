@@ -29,9 +29,7 @@ void Particles_Set(Data *d, Grid *grid)
 #elif PARTICLES == PARTICLES_CR
   char particles_type[32] = "COSMIC_RAYS";
 #elif PARTICLES == PARTICLES_DUST
-  char particles_type[32] = "DUST"; 
-#elif PARTICLES == PARTICLES_JETS
-  char particles_type[32] = "JETS";  
+  char particles_type[32] = "DUST";  
 #endif
 
   print ("> Particles_Set():\n");

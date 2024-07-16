@@ -117,7 +117,6 @@
 #define PARTICLES_LP    1
 #define PARTICLES_CR    2
 #define PARTICLES_DUST  3
-#define PARTICLES_JETS  4
 
 /* ---- Physics modules labels ----  */
 

@@ -172,7 +172,7 @@ class DefineProblem(object):
     intlist = ['FLAT','LINEAR','LimO3','WENO3','PARABOLIC','WENOZ','MP5']
     tmslist = ['EULER','RK2','RK3','RK4','HANCOCK','CHARACTERISTIC_TRACING']
     ntrlist = ['%d'%n for n in range(9)]
-    prtlist = ['NO','PARTICLES_LP','PARTICLES_CR','PARTICLES_DUST', 'PARTICLES_JETS']
+    prtlist = ['NO','PARTICLES_LP','PARTICLES_CR','PARTICLES_DUST']
     udplist = ['%d'%n for n in range(32)]
     udclist = ['%d'%n for n in range(32)]
 
@@ -372,8 +372,8 @@ class DefineProblem(object):
     Particle module. Also updates them accordingly if required by flags.
     """
     self.entries_Particles = ['PARTICLES']
-    self.default_Particles = ['PARTICLES_JETS']
-    self.options_Particles = [['PARTICLES_JETS', 'PARTICLES_LP', 'PARTICLES_CR','PARTICLES_DUST']]
+    self.default_Particles = ['PARTICLES_LP']
+    self.options_Particles = [['PARTICLES_LP', 'PARTICLES_CR','PARTICLES_DUST']]
 
   def ProcessCR_TransportModule(self):
     """
@@ -703,7 +703,7 @@ class DefineProblem(object):
 
     # -- Add path for Particles --
     particles = self.default[self.entries.index('PARTICLES')]
-    if (particles == "PARTICLES_JETS" or particles == "PARTICLES_LP" or particles == "PARTICLES_CR"
+    if (   particles == "PARTICLES_LP" or particles == "PARTICLES_CR"
         or particles == "PARTICLES_DUST"): 
       self.pluto_path.append('Particles/')
 

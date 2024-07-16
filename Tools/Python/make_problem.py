@@ -164,10 +164,6 @@ class MakeProblem(object):
     if (self.particles == 'PARTICLES_DUST'):
       pf.InsertLine('include $(SRC)/Particles/makefile_dust' + '\n',ipos)
       ipos = ipos + 1
-      
-    if (self.particles == 'PARTICLES_JETS'):
-      pf.InsertLine('include $(SRC)/Particles/makefile_jets' + '\n',ipos)
-      ipos = ipos + 1
     
     for x in self.additional_flags:
       pf.InsertLine('CFLAGS += '+x+'\n', ipos)

@@ -119,6 +119,7 @@ void Particles_StructDatatype()
   MPI_Type_commit(&MPI_PARTICLE);
   
 #elif (PARTICLES == PARTICLES_LP) && (PARTICLES_LP_SPECTRA == YES)
+    
   #define N_ELEMENTS 21
   MPI_Datatype types[N_ELEMENTS] = {MPI_DOUBLE,   /* coord[3]     */
                                     MPI_DOUBLE,   /* speed[3]     */
@@ -177,36 +178,6 @@ void Particles_StructDatatype()
 
   MPI_Type_create_struct(N_ELEMENTS, blocklengths, offsets, types, &MPI_PARTICLE);
   MPI_Type_commit(&MPI_PARTICLE);
-
-#elif PARTICLES == PARTICLES_JETS
-  #define N_ELEMENTS  9
-  MPI_Datatype types[N_ELEMENTS] = {MPI_DOUBLE,    /* coord[3]      */
-                                    MPI_DOUBLE,    /* speed[3]      */
-                                    MPI_DOUBLE,    /* coord_old[3]  */
-                                    MPI_DOUBLE,    /* speed_old[3] */
-                                    MPI_DOUBLE,    /* mass         */
-                                    MPI_FLOAT,     /* tinj         */ 
-                                    MPI_FLOAT,     /* color        */ 
-                                    MPI_INT,       /* cell[3]      */
-                                    MPI_UINT32_T}; /* id           */
-
-  int blocklengths[N_ELEMENTS]  = {3,3,3,3,1,1,1,3,1};
-  MPI_Aint offsets[N_ELEMENTS];
-
-  i=0;
-  offsets[i++] = offsetof(Particle, coord);
-  offsets[i++] = offsetof(Particle, speed);
-  offsets[i++] = offsetof(Particle, coord_old);
-  offsets[i++] = offsetof(Particle, speed_old);
-  offsets[i++] = offsetof(Particle, mass);
-  offsets[i++] = offsetof(Particle, tinj);
-  offsets[i++] = offsetof(Particle, color);
-  offsets[i++] = offsetof(Particle, cell);
-  offsets[i++] = offsetof(Particle, id);
-  
-  MPI_Type_create_struct(N_ELEMENTS, blocklengths, offsets, types, &MPI_PARTICLE);
-  MPI_Type_commit(&MPI_PARTICLE);
-  
 #endif
 }
 #endif
