@@ -18,13 +18,14 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
  * 
  *********************************************************************** */
 {
-  int i,j,k, count = 0, count_all = 0;
-  double *x1,*x2,*x3,p1,p2,p3,vx,vy,vz,r;
+  int i,j,k;
+  double *x1,*x2,*x3,p1,p2,p3;
+  double vx,vy,vz,r;
   particleNode *CurNode;
   Particle *p;
   
   /*energy jets*/
-  double r0 = 10;
+  double r0 = 2;
   double Mj = g_inputParam[MJET]; // code units
   double Vj = g_inputParam[VJET]; // code units
   double Fkin = 1. / 2. * Mj * Vj * Vj; 
@@ -39,6 +40,7 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
     p = &(CurNode->p);
     
     if(p->color == 1){ 
+      int count = 0, count_all = 0;
       p1 = p->coord[IDIR];
       p2 = p->coord[JDIR];
       p3 = p->coord[KDIR];
