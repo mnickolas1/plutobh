@@ -18,7 +18,7 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
  * 
  *********************************************************************** */
 {
-  int i,j,k;
+  int i,j,k,count = 0, count_all = 0;
   double *x1,*x2,*x3,p1,p2,p3;
   double vx,vy,vz,r;
   particleNode *CurNode;
@@ -40,7 +40,6 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
     p = &(CurNode->p);
     
     if(p->color == 1){ 
-      int count = 0, count_all = 0;
       p1 = p->coord[IDIR];
       p2 = p->coord[JDIR];
       p3 = p->coord[KDIR];
@@ -56,10 +55,20 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
           count++;
         }
       }
+    }
+  }
 
-      MPI_Allreduce(&count, &count_all, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
-      MPI_Barrier(MPI_COMM_WORLD);  
-         
+  MPI_Allreduce(&count, &count_all, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
+  MPI_Barrier(MPI_COMM_WORLD); 
+
+  PARTICLES_LOOP(CurNode, data->PHead){
+    p = &(CurNode->p);
+    
+    if(p->color == 1){ 
+      p1 = p->coord[IDIR];
+      p2 = p->coord[JDIR];
+      p3 = p->coord[KDIR];
+       
       TOT_LOOP(k,j,i){ 
         vx = x1[i] - p1;
         vy = x2[j] - p2;
