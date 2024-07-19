@@ -81,7 +81,7 @@ void UserDefBoundary (const Data *d, RBox *box, int side, Grid *grid)
   double Pj = g_inputParam[PJET] / (UNIT_DENSITY*pow(UNIT_LENGTH,2)*pow(UNIT_VELOCITY,3));
   double Vj = g_inputParam[VJET]; // code units 
   double Mj = Pj * g_dt / (Vj*Vj);
-  double Fkin = 1. / 2. * Mj * Vj * Vj;
+  double Fkin = Mj * Vj * Vj;
   
   x1 = grid->x[IDIR];
   x2 = grid->x[JDIR];
