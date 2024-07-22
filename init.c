@@ -119,7 +119,7 @@ void UserDefBoundary (const Data *d, RBox *box, int side, Grid *grid)
         neg_z_angle = acos((vx*neg_z_axis[0] + vy*neg_z_axis[1] + vz*neg_z_axis[2]) / 
                   (sqrt(pow(vx, 2) + pow(vy, 2) + pow(vz, 2)) * sqrt(pow(neg_z_axis[0], 2) + pow(neg_z_axis[1], 2) + pow(neg_z_axis[2], 2))));
                   
-        if((pos_z_angle <= theta) || (neg_z_angle <= theta)){
+        if((pos_z_angle < theta) || (neg_z_angle < theta)){
         
           Data_Arr U = d->Uc;
         
