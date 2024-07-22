@@ -18,10 +18,10 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
  * 
  *********************************************************************** */
 {
+  int i,j,k;
   int count1 = 0,count2 = 0,count_all1 = 0,count_all2 = 0;
-  int i,j,k,prank1,prank2;
   double *x1,*x2,*x3,vx,vy,vz,r;
-  double p1[3], p2[3];
+  double p1[3], p2[3], p1_all[3], p2_all[3];
   particleNode *CurNode;
   Particle *p;
   
@@ -31,6 +31,8 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
   double Vj = g_inputParam[VJET]; // code units
   double Fkin = 1. / 2. * Mj * Vj * Vj; 
 
+  p1[0] = p1[1] = p1[2] = p2[0] = p2[1] = p2[2] = 0;
+
   x1 = grid->x[IDIR];
   x2 = grid->x[JDIR];
   x3 = grid->x[KDIR];
@@ -39,31 +41,27 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
     p = &(CurNode->p);
     
     if(p->color == 1){ 
-      if(p->coord[KDIR] > 0){
+      if(p->coord[KDIR] > 300){
         p1[0] = p->coord[IDIR];
         p1[1] = p->coord[JDIR];
         p1[2] = p->coord[KDIR];
-
-        prank1 = prank;
       }
 
-      if(p->coord[KDIR] < 0){      
+      if(p->coord[KDIR] < 300){      
         p2[0] = p->coord[IDIR];
         p2[1] = p->coord[JDIR];
         p2[2] = p->coord[KDIR];
-
-        prank2 = prank;
       }
     }
   }
 
-  MPI_Bcast(p1, 3, MPI_DOUBLE, prank1, MPI_COMM_WORLD);
-  MPI_Bcast(p2, 3, MPI_DOUBLE, prank2, MPI_COMM_WORLD);
+  MPI_Allreduce(p1, p1_all, 3, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+  MPI_Allreduce(p2, p2_all, 3, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
 
   TOT_LOOP(k,j,i){
-    vx = x1[i] - p1[0];
-    vy = x2[j] - p1[1];
-    vz = x3[k] - p1[2];
+    vx = x1[i] - p1_all[0];
+    vy = x2[j] - p1_all[1];
+    vz = x3[k] - p1_all[2];
         
     r = sqrt(vx*vx + vy*vy + vz*vz);
       
@@ -71,9 +69,9 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
       count1++;
     }
 
-    vx = x1[i] - p2[0];
-    vy = x2[j] - p2[1];
-    vz = x3[k] - p2[2];
+    vx = x1[i] - p2_all[0];
+    vy = x2[j] - p2_all[1];
+    vz = x3[k] - p2_all[2];
         
     r = sqrt(vx*vx + vy*vy + vz*vz);
       
@@ -84,12 +82,11 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
 
   MPI_Allreduce(&count1, &count_all1, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
   MPI_Allreduce(&count2, &count_all2, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
-  MPI_Barrier(MPI_COMM_WORLD); 
        
   TOT_LOOP(k,j,i){ 
-    vx = x1[i] - p1[0];
-    vy = x2[j] - p1[1];
-    vz = x3[k] - p1[2];
+    vx = x1[i] - p1_all[0];
+    vy = x2[j] - p1_all[1];
+    vz = x3[k] - p1_all[2];
         
     r = sqrt(vx*vx + vy*vy + vz*vz);
       
@@ -135,9 +132,9 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
 
     }
 
-    vx = x1[i] - p2[0];
-    vy = x2[j] - p2[1];
-    vz = x3[k] - p2[2];
+    vx = x1[i] - p2_all[0];
+    vy = x2[j] - p2_all[1];
+    vz = x3[k] - p2_all[2];
         
     r = sqrt(vx*vx + vy*vy + vz*vz);
       
