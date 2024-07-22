@@ -82,7 +82,8 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
     }
   }
 
-  MPI_Allreduce(&count, &count_all, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
+  MPI_Allreduce(&count1, &count_all1, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
+  MPI_Allreduce(&count2, &count_all2, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
   MPI_Barrier(MPI_COMM_WORLD); 
        
   TOT_LOOP(k,j,i){ 
