@@ -351,7 +351,12 @@ CheckNaN (stateR->v, nbeg, nend, "StateR->v");
   Particles_Dust_ConservativeFeedback (Uc, d->Fdust, dt, &sweepBox);
   #endif
   #if PARTICLES == PARTICLES_JETS
-  Particles_JETS_Feedback(Uc, d, grid);
+  if(p_feedback_flag > 0){
+    Particles_JETS_Feedback(Uc, d, grid);
+    p_feedback_flag ++;
+  } 
+  if(p_feedback_flag > 2)
+    p_feedback_flag = -1; 
   #endif
 #endif
 

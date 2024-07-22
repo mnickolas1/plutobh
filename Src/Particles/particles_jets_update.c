@@ -45,6 +45,7 @@ void Particles_JETS_Color(Data *data)
 
 /* *********************************************************************** */
 {
+  int prank_feed = 0;
   double x, y, z, r2;
   double Radius = 10;
   particleNode *CurNode;
@@ -62,6 +63,8 @@ void Particles_JETS_Color(Data *data)
 
       if(r2 > Radius*Radius){
         p->color = 1;
+        p_feedback_flag = 1;
+        prank_feed = prank; 
         printLog("\n(step:%d || t = %10.4e) JETS: Destroying Particles\n\n", g_stepNumber, g_time);
         }
     } 
@@ -69,6 +72,8 @@ void Particles_JETS_Color(Data *data)
     else
       p->color = 2;
   }
+
+  MPI_Bcast(p_feedback_flag, 1, MPI_INT, prank_feed, MPI_COMM_WORLD);
 }
 
 void Particles_JETS_Destroy(Data *data, Grid *grid)

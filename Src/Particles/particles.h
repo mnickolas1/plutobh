@@ -261,6 +261,7 @@ extern long int p_idCounter;
 extern int p_nrestart;
 
 #if PARTICLES == PARTICLES_JETS
+extern int p_feedback_flag; 
 extern int p_feedback_count; 
 #endif
 
