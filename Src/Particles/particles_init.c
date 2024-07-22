@@ -20,6 +20,21 @@
 
 #define DEG_TO_RAD(deg) ((deg) * M_PI / 180.0)
 
+// Robert Jenkins' 96 bit Mix Function
+unsigned long mix(unsigned long a, unsigned long b, unsigned long c)
+{
+    a=a-b;  a=a-c;  a=a^(c >> 13);
+    b=b-c;  b=b-a;  b=b^(a << 8);
+    c=c-a;  c=c-b;  c=c^(b >> 13);
+    a=a-b;  a=a-c;  a=a^(c >> 12);
+    b=b-c;  b=b-a;  b=b^(a << 16);
+    c=c-a;  c=c-b;  c=c^(b >> 5);
+    a=a-b;  a=a-c;  a=a^(c >> 3);
+    b=b-c;  b=b-a;  b=b^(a << 10);
+    c=c-a;  c=c-b;  c=c^(b >> 15);
+    return c;
+}
+
 /* ********************************************************************* */
 void Particles_Init(Data *d, Grid *grid)
 /*!
@@ -238,7 +253,8 @@ void Particles_Inject(Data *data, Grid *grid)
     
       int tot_particles_spawned = 2;
             
-      srand(time(NULL));
+      unsigned long seed = mix(clock(), time(NULL), getpid());
+      srand(seed);
 
       double phi, theta;
 
