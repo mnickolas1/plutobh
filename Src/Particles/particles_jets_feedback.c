@@ -18,9 +18,9 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
  * 
  *********************************************************************** */
 {
-  int i,j,k,count = 0, count_all = 0;
-  double *x1,*x2,*x3,p1,p2,p3;
-  double vx,vy,vz,r;
+  int i,j,k,prank1,prank2,count = 0, count_all = 0;
+  double *x1,*x2,*x3,vx,vy,vz,r;
+  double p1[3], p2[3];
   particleNode *CurNode;
   Particle *p;
   
@@ -35,6 +35,31 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
   x1 = grid->x[IDIR];
   x2 = grid->x[JDIR];
   x3 = grid->x[KDIR];
+
+  PARTICLES_LOOP(CurNode, data->PHead){
+    p = &(CurNode->p);
+    
+    if(p->color == 1){ 
+      if(p->coord[KDIR] > 0){
+        p1[0] = p->coord[IDIR];
+        p1[1] = p->coord[JDIR];
+        p1[2] = p->coord[KDIR];
+
+        prank1 = prank;
+      }
+
+      if(p->coord[KDIR] < 0){      
+        p2[0] = p->coord[IDIR];
+        p2[1] = p->coord[JDIR];
+        p2[2] = p->coord[KDIR];
+
+        prank2 = prank;
+      }
+    }
+  }
+
+  MPI_Bcast(p1, 3, MPI_DOUBLE, prank1, MPI_COMM_WORLD);
+  MPI_Bcast(p2, 3, MPI_DOUBLE, prank2, MPI_COMM_WORLD);
 
   PARTICLES_LOOP(CurNode, data->PHead){
     p = &(CurNode->p);
