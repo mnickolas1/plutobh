@@ -108,10 +108,11 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
       /*update energy*/
       U[k][j][i][ENG] += /*(rhonew - rho) * u  +*/ Fkin / grid->dV[k][j][i] * rho / nmass_all1;
       /*update momentum*/
-      double kick_vector[3];
-      kick_vector[0] = p1_all[0] / sqrt(p1_all[0]*p1_all[0]+p1_all[1]*p1_all[1]+p1_all[2]*p1_all[2]);
-      kick_vector[1] = p1_all[1] / sqrt(p1_all[0]*p1_all[0]+p1_all[1]*p1_all[1]+p1_all[2]*p1_all[2]);
-      kick_vector[2] = p1_all[2] / sqrt(p1_all[0]*p1_all[0]+p1_all[1]*p1_all[1]+p1_all[2]*p1_all[2]);
+      double kick_vector[3], r0, pj;
+      r0 = sqrt(p1_all[0]*p1_all[0]+p1_all[1]*p1_all[1]+p1_all[2]*p1_all[2]);
+      kick_vector[0] = p1_all[0] / r0;
+      kick_vector[1] = p1_all[1] / r0;
+      kick_vector[2] = p1_all[2] / r0;
         
       pj = sqrt(2 * rhonew * (U[k][j][i][ENG] - rho_e /*- (rhonew-rho) * u*/)) - sqrt(p2); 
 
@@ -153,10 +154,11 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
       /*update energy*/
       U[k][j][i][ENG] += /*(rhonew - rho) * u  +*/ Fkin / grid->dV[k][j][i] * rho / nmass_all2;
       /*update momentum*/
-      double kick_vector[3];
-      kick_vector[0] = p2_all[0] / sqrt(p2_all[0]*p2_all[0]+p2_all[1]*p2_all[1]+p2_all[2]*p2_all[2]);
-      kick_vector[1] = p2_all[1] / sqrt(p2_all[0]*p2_all[0]+p2_all[1]*p2_all[1]+p2_all[2]*p2_all[2]);
-      kick_vector[2] = p2_all[2] / sqrt(p2_all[0]*p2_all[0]+p2_all[1]*p2_all[1]+p2_all[2]*p2_all[2]);
+      double kick_vector[3], r0, pj;
+      r0 = sqrt(p2_all[0]*p2_all[0]+p2_all[1]*p2_all[1]+p2_all[2]*p2_all[2]);
+      kick_vector[0] = p2_all[0] / r0;
+      kick_vector[1] = p2_all[1] / r0;
+      kick_vector[2] = p2_all[2] / r0;
         
       pj = sqrt(2 * rhonew * (U[k][j][i][ENG] - rho_e /*- (rhonew-rho) * u*/)) - sqrt(p2); 
 
