@@ -131,7 +131,6 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
           U[k][j][i][MX3]*U[k][j][i][MX3];
 
       U[k][j][i][ENG]  = rhonew * e  + p2new / 2 / rhonew;*/
-
     }
 
     vx = x1[i] - p2_all[0];

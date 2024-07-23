@@ -17,6 +17,7 @@
  */
 /* ///////////////////////////////////////////////////////////////////// */
 #include "pluto.h"
+#include "unistd.h"
 
 #define DEG_TO_RAD(deg) ((deg) * M_PI / 180.0)
 
