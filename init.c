@@ -67,6 +67,7 @@ void UserDefBoundary (const Data *d, RBox *box, int side, Grid *grid)
  *********************************************************************** */
 { 
   int i, j, k, count = 0, count_all = 0;
+  double nmass = 0, nmass_all = 0;
   double *x1, *x2, *x3, r, r0;
   
   /*jet axis and opening angle*/    
@@ -83,9 +84,11 @@ void UserDefBoundary (const Data *d, RBox *box, int side, Grid *grid)
   double Mj = Pj * g_dt / (Vj*Vj);
   double Fkin = Pj * g_dt;
   
+  Data_Arr U = d->Uc;
   x1 = grid->x[IDIR];
   x2 = grid->x[JDIR];
   x3 = grid->x[KDIR];
+  
   if (side == 0){
     r0 = 10.;
     DOM_LOOP(k,j,i){
@@ -100,12 +103,16 @@ void UserDefBoundary (const Data *d, RBox *box, int side, Grid *grid)
         neg_z_angle = acos((vx*neg_z_axis[0] + vy*neg_z_axis[1] + vz*neg_z_axis[2]) / 
                   (sqrt(pow(vx, 2) + pow(vy, 2) + pow(vz, 2)) * sqrt(pow(neg_z_axis[0], 2) + pow(neg_z_axis[1], 2) + pow(neg_z_axis[2], 2))));
                   
-        if((pos_z_angle < theta) || (neg_z_angle < theta))
+        if((pos_z_angle < theta) || (neg_z_angle < theta)){
           count ++;
+          nmass += U[k][j][i][RHO];
+        }
+
       }
     }
     
     MPI_Allreduce(&count, &count_all, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
+    MPI_Allreduce(&nmass, &nmass_all, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
     
     TOT_LOOP(k,j,i){
       vx = x1[i] - 150;
@@ -121,8 +128,6 @@ void UserDefBoundary (const Data *d, RBox *box, int side, Grid *grid)
                   
         if((pos_z_angle < theta) || (neg_z_angle < theta)){
         
-          Data_Arr U = d->Uc;
-        
           double rho = U[k][j][i][RHO];
           double p2  = U[k][j][i][MX1]*U[k][j][i][MX1] + 
             U[k][j][i][MX2]*U[k][j][i][MX2] + 
@@ -130,11 +135,11 @@ void UserDefBoundary (const Data *d, RBox *box, int side, Grid *grid)
           double rho_e =  U[k][j][i][ENG] - p2 / 2 / rho;
         
           /*update mass*/
-          U[k][j][i][RHO] += Mj / grid->dV[k][j][i] / count_all;
+          U[k][j][i][RHO] += Mj / grid->dV[k][j][i] * rho / nmass_all;
           double rhonew = U[k][j][i][RHO];
       
           /*update energy*/
-          U[k][j][i][ENG] += Fkin / grid->dV[k][j][i] / count_all;
+          U[k][j][i][ENG] += Fkin / grid->dV[k][j][i]  * rho / nmass_all;
         
           /*update momentum*/
           double kick_vector[3], pj;
