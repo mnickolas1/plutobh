@@ -114,7 +114,7 @@ void UserDefBoundary (const Data *d, RBox *box, int side, Grid *grid)
     MPI_Allreduce(&count, &count_all, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
     MPI_Allreduce(&nmass, &nmass_all, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
     
-    TOT_LOOP(k,j,i){
+    DOM_LOOP(k,j,i){
       vx = x1[i] - 150;
       vy = x2[j] - 150;
       vz = x3[k] - 300;
