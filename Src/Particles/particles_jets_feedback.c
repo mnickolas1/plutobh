@@ -57,7 +57,7 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
   MPI_Allreduce(p1, p1_all, 3, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
   MPI_Allreduce(p2, p2_all, 3, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
 
-  TOT_LOOP(k,j,i){
+  DOM_LOOP(k,j,i){
     vx = x1[i] - p1_all[0];
     vy = x2[j] - p1_all[1];
     vz = x3[k] - p1_all[2];
@@ -87,7 +87,7 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
   MPI_Allreduce(&nmass1, &nmass_all1, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
   MPI_Allreduce(&nmass2, &nmass_all2, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
        
-  TOT_LOOP(k,j,i){ 
+  DOM_LOOP(k,j,i){ 
     vx = x1[i] - p1_all[0];
     vy = x2[j] - p1_all[1];
     vz = x3[k] - p1_all[2];
