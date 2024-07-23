@@ -20,11 +20,10 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
 {
   int i,j,k;
   int count1 = 0,count2 = 0,count_all1 = 0,count_all2 = 0;
-  double *x1,*x2,*x3,vx,vy,vz,r;
-  double p1[3], p2[3], p1_all[3], p2_all[3];
+  double nmass1 = 0,nmass2 = 0,nmass_all1 = 0,nmass_all2 = 0;
+  double *x1,*x2,*x3,vx,vy,vz,r,p1[3],p2[3],p1_all[3],p2_all[3];
   particleNode *CurNode;
   Particle *p;
-  
   /*energy jets*/
   double r0 = 2;
   double Mj = g_inputParam[MJET]; // code units
@@ -67,6 +66,7 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
       
     if(r < r0){
       count1++;
+      nmass1 += U[k][j][i][RHO];
     }
 
     vx = x1[i] - p2_all[0];
@@ -77,11 +77,15 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
       
     if(r < r0){
       count2++;
+      nmass2 += U[k][j][i][RHO];
     }
   }
 
   MPI_Allreduce(&count1, &count_all1, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
   MPI_Allreduce(&count2, &count_all2, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
+
+  MPI_Allreduce(&nmass1, &nmass_all1, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+  MPI_Allreduce(&nmass2, &nmass_all2, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
        
   TOT_LOOP(k,j,i){ 
     vx = x1[i] - p1_all[0];
@@ -99,10 +103,10 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
       double e = rho_e / rho;
 
       /*update mass*/
-      U[k][j][i][RHO] += p->mass / grid->dV[k][j][i] / count_all1;
+      U[k][j][i][RHO] += p->mass / grid->dV[k][j][i] * rho / nmass_all1;
       double rhonew = U[k][j][i][RHO];
       /*update energy*/
-      U[k][j][i][ENG] += /*(rhonew - rho) * u  +*/ Fkin / grid->dV[k][j][i] / count_all1;
+      U[k][j][i][ENG] += /*(rhonew - rho) * u  +*/ Fkin / grid->dV[k][j][i] * rho / nmass_all1;
       /*update momentum*/
       double kick_vector[3], s2, pj;
       s2 = sqrt(p->speed[IDIR]*p->speed[IDIR] + 
@@ -147,10 +151,10 @@ void Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid)
       double e = rho_e / rho;
 
       /*update mass*/
-      U[k][j][i][RHO] += p->mass / grid->dV[k][j][i] / count_all2;
+      U[k][j][i][RHO] += p->mass / grid->dV[k][j][i] * rho / nmass_all2;
       double rhonew = U[k][j][i][RHO];
       /*update energy*/
-      U[k][j][i][ENG] += /*(rhonew - rho) * u  +*/ Fkin / grid->dV[k][j][i] / count_all2;
+      U[k][j][i][ENG] += /*(rhonew - rho) * u  +*/ Fkin / grid->dV[k][j][i] * rho / nmass_all2;
       /*update momentum*/
       double kick_vector[3], s2, pj;
       s2 = sqrt(p->speed[IDIR]*p->speed[IDIR] + 
