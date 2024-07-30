@@ -210,8 +210,8 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
   UpdateStage(d, d->Uc, d->Vs, NULL, g_dt, Dts, grid);
   
   #ifdef JET
-  BhDensity();
-  BhFeedback();
+  BhDensity(d, grid);
+  BhFeedback(d, g_r0, grid);
   #endif
 
   #if RADIATION && !RADIATION_IMEX_SSP2
