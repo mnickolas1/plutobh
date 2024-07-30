@@ -9,7 +9,7 @@
 
 /* ********************************************************************* */
 
-static void Particles_JETS_DensityEvaluate(const Data *, int i, double r0, Grid *);
+static void Particles_JETS_DensityEvaluate(const Data *, int a, double r0, Grid *);
 
 void Particles_JETS_Density(const Data *d, Grid *grid)
 
@@ -76,44 +76,60 @@ void Particles_JETS_DensityEvaluate (const Data *d, int a, double r0, Grid *grid
 
 {
   int i, j, k, count = 0, count_all = 0;
-  double nmass = 0, nmass_all = 0;
-  double nnorm = 0, nnorm_all = 0;
-  double *x1, *x2, *x3, r;
-  
-  /*jet axis and opening angle*/    
+  double nmass = 0, nmass_all = 0, nnorm = 0, nnorm_all = 0;
+  double *x1, *x2, *x3, vx, vy, vz, r, p[3], p_all[3];
 
-  /*positive and negative jet axes (no need to be normalized) */
-  double pos_z_axis[3] = {0, 0, 1};
-  double neg_z_axis[3] = {0, 0, -1};      
-  /*jet angle*/
-  double theta = DEG_TO_RAD(10);
-  double vx, vy, vz, pos_z_angle, neg_z_angle;
-  
-  Data_Arr U = d->Uc;
+  particleNode *CurNode;
+  Particle *p;
+
+  /*energy jets*/
+  double Mj = g_inputParam[MJET]; // code units
+  double Vj = g_inputParam[VJET]; // code units
+  double Fkin = 1. / 2. * Mj * Vj * Vj; 
+
+  p[0] = p[1] = p[2] = 0;
+
   x1 = grid->x[IDIR];
   x2 = grid->x[JDIR];
   x3 = grid->x[KDIR];
-  
-  DOM_LOOP(k,j,i){
-    vx = x1[i] - 150;
-    vy = x2[j] - 150;
-    vz = x3[k] - 300;
-    r = sqrt(vx*vx + vy*vy + vz*vz);
-    if (r <= r0){
-      
-      pos_z_angle = acos((vx*pos_z_axis[0] + vy*pos_z_axis[1] + vz*pos_z_axis[2]) / 
-                (sqrt(pow(vx, 2) + pow(vy, 2) + pow(vz, 2)) * sqrt(pow(pos_z_axis[0], 2) + pow(pos_z_axis[1], 2) + pow(pos_z_axis[2], 2))));
-      neg_z_angle = acos((vx*neg_z_axis[0] + vy*neg_z_axis[1] + vz*neg_z_axis[2]) / 
-                (sqrt(pow(vx, 2) + pow(vy, 2) + pow(vz, 2)) * sqrt(pow(neg_z_axis[0], 2) + pow(neg_z_axis[1], 2) + pow(neg_z_axis[2], 2))));
-                  
-      if((pos_z_angle < theta) || (neg_z_angle < theta)){
-        count ++;
-        nmass += U[k][j][i][RHO];
-        nnorm += U[k][j][i][RHO]*abs(vz);
+
+  PARTICLES_LOOP(CurNode, data->PHead){
+    p = &(CurNode->p);
+    
+    if(p->color == 1){ 
+      if(a == 0){
+        if(p->coord[KDIR] > 300){
+          p[0] = p->coord[IDIR];
+          p[1] = p->coord[JDIR];
+          p[2] = p->coord[KDIR];
+        }
+      }
+      if(a == 1){
+        if(p->coord[KDIR] < 300){
+          p[0] = p->coord[IDIR];
+          p[1] = p->coord[JDIR];
+          p[2] = p->coord[KDIR];
+        }
       }
     }
   }
-    
+
+  MPI_Allreduce(p, p_all, 3, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+
+  DOM_LOOP(k,j,i){
+    vx = x1[i] - p_all[0];
+    vy = x2[j] - p_all[1];
+    vz = x3[k] - p_all[2];
+        
+    r = sqrt(vx*vx + vy*vy + vz*vz);
+      
+    if(r < r0){
+      count++;
+      nmass += U[k][j][i][RHO];
+      nnorm += U[k][j][i][RHO]*abs(vz);
+    }
+  }
+
   MPI_Allreduce(&count, &count_all, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
   MPI_Allreduce(&nmass, &nmass_all, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
   MPI_Allreduce(&nnorm, &nnorm_all, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
