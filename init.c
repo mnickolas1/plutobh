@@ -74,12 +74,11 @@ void BhDensity(const Data *d, Grid *grid)
 
 {
   int count = 0;
-  double r0 = 10;
   double Left = 0, Right = 0;
   
   do {
 
-    BhDensityEvaluate(d, r0, grid);
+    BhDensityEvaluate(d, g_r0, grid);
 
     if(g_nmass < (g_inputParam[BH_DES_NGB_MASS] - g_inputParam[BH_MAX_NGB_MASS_DEVIATION]) || 
       g_nmass > (g_inputParam[BH_DES_NGB_MASS] + g_inputParam[BH_MAX_NGB_MASS_DEVIATION])) {
@@ -93,89 +92,36 @@ void BhDensity(const Data *d, Grid *grid)
       }
 
       if(g_nmass < (g_inputParam[BH_DES_NGB_MASS] - g_inputParam[BH_MAX_NGB_MASS_DEVIATION]))
-        Left = MAX(r0, Left);
+        Left = MAX(g_r0, Left);
 
       else {
         
         if(Right != 0) {
           
-          if(r0 < Right)
-            Right = r0;    
+          if(g_r0 < Right)
+            Right = g_r0;    
         }
       
         else
-          Right = r0;
+          Right = g_r0;
       }
 
-      if(Right[i] > 0 && Left[i] > 0)
-        r0 = pow(0.5 * (pow(Left, 3) + pow(Right, 3)), 1.0 / 3);
+      if(Right > 0 && Left > 0)
+        g_r0 = pow(0.5 * (pow(Left, 3) + pow(Right, 3)), 1.0 / 3);
+      
       else {
                 
-        if(Right[i] == 0 && Left[i] == 0)
-          terminate("should not occur");
+        if(Right == 0 && Left == 0)
+          QUIT_PLUTO("should not occur");
 
-        if(Right[i] == 0 && Left[i] > 0)
-          r0 *= 1.26;
+        if(Right == 0 && Left > 0)
+          g_r0 *= 1.26;
                   
-        if(Right[i] > 0 && Left[i] == 0)
-          r0 /= 1.26;
+        if(Right > 0 && Left == 0)
+          g_r0 /= 1.26;
       }
-           
-      
-
     }
   } while(count > 0)
-
-  if(BhP[i].NgbMass < (bh_des_ngb_mass - All.BhMaxNgbMassDeviation) || BhP[i].NgbMass > (bh_des_ngb_mass + All.BhMaxNgbMassDeviation))
-          {
-                  /* need to redo this particle */
-            npleft++;
-
-            if(Left[i] > 0 && Right[i] > 0)
-              {
-                if((Right[i] - Left[i]) < 1.0e-3 * Left[i])
-                  {
-                        /* this one should be ok */
-                    npleft--;
-                    BhP[i].DensityFlag = -1; /* Mark as inactive */
-                    continue;
-                }
-              } 
-
-            if(BhP[i].NgbMass < (bh_des_ngb_mass - All.BhMaxNgbMassDeviation))
-              Left[i] = dmax(BhP[i].Hsml, Left[i]);
-            else
-              {
-                if(Right[i] != 0)
-                  {
-                    if(BhP[i].Hsml < Right[i])
-                        Right[i] = BhP[i].Hsml;
-                  }
-                    else
-                        Right[i] = BhP[i].Hsml;
-              }
-
-            if(Right[i] > 0 && Left[i] > 0)
-                BhP[i].Hsml = pow(0.5 * (pow(Left[i], 3) + pow(Right[i], 3)), 1.0 / 3);
-            else
-              {
-                if(Right[i] == 0 && Left[i] == 0)
-                    terminate("should not occur");
-
-                if(Right[i] == 0 && Left[i] > 0)
-                  {
-                    BhP[i].Hsml *= 1.26;
-                  }
-
-                if(Right[i] > 0 && Left[i] == 0)
-                  {
-                    BhP[i].Hsml /= 1.26;
-                  }
-              }
-          }
-        else
-             BhP[i].DensityFlag = -1; /* Mark as inactive */ 
-        }
 }
 
 void BhDensityEvaluate (const Data *d, double r0, Grid *grid)
