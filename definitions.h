@@ -23,7 +23,8 @@
 #define  PJET                           0
 #define  MJET                           1
 #define  VJET                           2
-
+#define  BH_DES_NGB_MASS                3  
+#define  BH_MAX_NGB_MASS_DEVIATION      4
 /* [Beg] user-defined constants (do not change this line) */
 
 #define  UNIT_DENSITY                   6.768e-26
