@@ -906,6 +906,7 @@ extern double g_inputParam[32];
 extern int g_count;
 extern double g_nmass;
 extern double g_nnorm;
+extern double g_r0;
 #endif
 /* ---- Maximum grid size for allocating static arrays ---- */
 

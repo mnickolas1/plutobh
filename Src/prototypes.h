@@ -204,9 +204,9 @@ void UpdateStage(Data *, Data_Arr, Data_Arr, double **, double, timeStep *, Grid
 void UserDefBoundary (const Data *, RBox *, int,  Grid *); 
 
 #ifdef JET
-void BhDensity();
-void BhDensityEvaluate();
-void BhFeedback();
+void BhDensity(const Data *, Grid *);
+void BhDensityEvaluate(const Data *, double r0, Grid *);
+void BhFeedback(const Data *, double r0, Grid *);
 #endif
 
 void VectorPotentialDiff (double *, Data *, int, int, int, Grid *);

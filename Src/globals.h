@@ -169,6 +169,7 @@ double g_inputParam[32]; /**< Array containing the user-defined parameters.
 int g_count;
 double g_nmass;
 double g_nnorm;
+double g_r0;
 #endif
 
 #if DEBUG == TRUE

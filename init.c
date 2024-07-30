@@ -75,7 +75,7 @@ void BhDensity(const Data *d, Grid *grid)
 {
   double r0;
   
-  BhDensityEvaluate(&d, r0 , &grid);
+  BhDensityEvaluate(d, r0, grid);
 }
 
 void BhDensityEvaluate (const Data *d, double r0, Grid *grid)
