@@ -262,7 +262,11 @@ extern int p_nrestart;
 
 #if PARTICLES == PARTICLES_JETS
 extern int p_feedback_flag; 
-extern int p_feedback_count; 
+extern int p_feedback_count;
+extern int p_count[2];
+extern double p_nmass[2];
+extern double p_nnorm[2];
+extern double p_r0[2]; 
 #endif
 
 /* *********************************************************************
@@ -437,7 +441,8 @@ int     Particles_JETS_Zone(double *x, Grid *grid);
 void    Particles_JETS_Update(Data *data, double dt, Grid *grid);
 void    Particles_JETS_Color(Data *data);
 void    Particles_JETS_Destroy(Data *data, Grid *grid);
-void    Particles_JETS_Feedback(Data_Arr U, Data *data, Grid *grid);
+void    Particles_JETS_Density(const Data *, Grid *);
+void    Particles_JETS_Feedback(const Data *, double r0, Grid *);
 #endif
 
 #if PARTICLES == PARTICLES_LP
