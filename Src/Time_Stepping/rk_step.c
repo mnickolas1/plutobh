@@ -111,7 +111,7 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
   RingAverageCons(d, grid);
   ConsToPrim3D (d->Uc, d->Vc, d->flag, &box);
   #endif
-  //Boundary (d, ALL_DIR, grid);
+  Boundary (d, ALL_DIR, grid);
   #if (SHOCK_FLATTENING == MULTID) || (ENTROPY_SWITCH) 
   FlagShock (d, grid);
   #endif
@@ -147,7 +147,11 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
 
 /* CheckData (d, grid, "Before Predictor"); */
   UpdateStage(d, d->Uc, d->Vs, NULL, g_dt, Dts, grid);
-  Boundary (d, ALL_DIR, grid);
+
+  #ifdef JET
+  BhDensity();
+  BhFeedback();
+  #endif
 
   #if RING_AVERAGE > 1
   RingAverageCons(d, grid);
@@ -196,7 +200,7 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
 /* -- 2a. Set boundary conditions -- */
 
   g_intStage = 2;
-  //Boundary (d, ALL_DIR, grid);
+  Boundary (d, ALL_DIR, grid);
 
 /* -- 2b. Advance paticles & solution array -- */
 
@@ -204,7 +208,11 @@ int AdvanceStep (Data *d, timeStep *Dts, Grid *grid)
   Particles_LP_Update (d, Dts, g_dt, grid);
   #endif
   UpdateStage(d, d->Uc, d->Vs, NULL, g_dt, Dts, grid);
-  Boundary (d, ALL_DIR, grid);
+  
+  #ifdef JET
+  BhDensity();
+  BhFeedback();
+  #endif
 
   #if RADIATION && !RADIATION_IMEX_SSP2
   ConsToPrim3D (d->Uc, d->Vc, d->flag, &box);

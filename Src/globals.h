@@ -165,6 +165,12 @@ double g_inputParam[32]; /**< Array containing the user-defined parameters.
  #endif
 #endif
 
+#ifdef JET
+int g_count;
+double g_nmass;
+double g_nnorm;
+#endif
+
 #if DEBUG == TRUE
   int d_indent;        /**< Number of indentation space using during debug printLoging */
   int d_condition=1;   /**< Enable/disable printLoging when a certain cond. is verified */

@@ -902,6 +902,11 @@ extern double g_inputParam[32];
   extern int d_condition;
 #endif
 
+#ifdef JET
+extern int g_count;
+extern double g_nmass;
+extern double g_nnorm;
+#endif
 /* ---- Maximum grid size for allocating static arrays ---- */
 
 #ifdef CHOMBO

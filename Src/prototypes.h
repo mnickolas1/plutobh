@@ -203,6 +203,12 @@ void UnsetJetDomain (const Data *, int, Grid *);
 void UpdateStage(Data *, Data_Arr, Data_Arr, double **, double, timeStep *, Grid *);
 void UserDefBoundary (const Data *, RBox *, int,  Grid *); 
 
+#ifdef JET
+void BhDensity();
+void BhDensityEvaluate();
+void BhFeedback();
+#endif
+
 void VectorPotentialDiff (double *, Data *, int, int, int, Grid *);
 
 void  Where (int, Grid *);
