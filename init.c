@@ -68,6 +68,7 @@ void UserDefBoundary (const Data *d, RBox *box, int side, Grid *grid)
 { 
   int i, j, k, count = 0, count_all = 0;
   double nmass = 0, nmass_all = 0;
+  double nnorm = 0, nnorm_all = 0;
   double *x1, *x2, *x3, r, r0;
   
   /*jet axis and opening angle*/    
@@ -106,6 +107,7 @@ void UserDefBoundary (const Data *d, RBox *box, int side, Grid *grid)
         if((pos_z_angle < theta) || (neg_z_angle < theta)){
           count ++;
           nmass += U[k][j][i][RHO];
+          nnorm += U[k][j][i][RHO]*abs(vz);
         }
 
       }
@@ -113,6 +115,7 @@ void UserDefBoundary (const Data *d, RBox *box, int side, Grid *grid)
     
     MPI_Allreduce(&count, &count_all, 1, MPI_INT, MPI_SUM, MPI_COMM_WORLD);
     MPI_Allreduce(&nmass, &nmass_all, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+    MPI_Allreduce(&nnorm, &nnorm_all, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
     
     DOM_LOOP(k,j,i){
       vx = x1[i] - 150;
@@ -135,11 +138,11 @@ void UserDefBoundary (const Data *d, RBox *box, int side, Grid *grid)
           double rho_e =  U[k][j][i][ENG] - p2 / 2 / rho;
         
           /*update mass*/
-          U[k][j][i][RHO] += Mj / grid->dV[k][j][i] * rho / nmass_all;
+          U[k][j][i][RHO] += Mj / grid->dV[k][j][i] * rho / nnorm_all * abs(vz);
           double rhonew = U[k][j][i][RHO];
       
           /*update energy*/
-          U[k][j][i][ENG] += Fkin / grid->dV[k][j][i]  * rho / nmass_all;
+          U[k][j][i][ENG] += Fkin / grid->dV[k][j][i]  * rho / nnorm_all * abs(vz);
         
           /*update momentum*/
           double kick_vector[3], pj;
