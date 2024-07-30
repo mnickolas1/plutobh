@@ -107,8 +107,24 @@ void BhDensity(const Data *d, Grid *grid)
           Right = r0;
       }
 
+      if(Right[i] > 0 && Left[i] > 0)
+        r0 = pow(0.5 * (pow(Left, 3) + pow(Right, 3)), 1.0 / 3);
+      else {
+                
+        if(Right[i] == 0 && Left[i] == 0)
+          terminate("should not occur");
+
+        if(Right[i] == 0 && Left[i] > 0)
+          r0 *= 1.26;
+                  
+        if(Right[i] > 0 && Left[i] == 0)
+          r0 /= 1.26;
+      }
+           
+      
+
     }
-  
+  } while(count > 0)
 
   if(BhP[i].NgbMass < (bh_des_ngb_mass - All.BhMaxNgbMassDeviation) || BhP[i].NgbMass > (bh_des_ngb_mass + All.BhMaxNgbMassDeviation))
           {

@@ -30,6 +30,5 @@
 #define  UNIT_DENSITY                   6.768e-26
 #define  UNIT_LENGTH                    3.086e21
 #define  UNIT_VELOCITY                  1.e5
-#define  INTERNAL_BOUNDARY              YES
 
 /* [End] user-defined constants (do not change this line) */
