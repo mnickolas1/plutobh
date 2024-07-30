@@ -205,7 +205,6 @@ void UserDefBoundary (const Data *, RBox *, int,  Grid *);
 
 #ifdef JET
 void BhDensity(const Data *, Grid *);
-void BhDensityEvaluate(const Data *, double r0, Grid *);
 void BhFeedback(const Data *, double r0, Grid *);
 #endif
 
