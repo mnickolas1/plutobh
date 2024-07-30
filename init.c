@@ -127,7 +127,7 @@ void BhDensity(const Data *d, Grid *grid)
     else
       count = 0;
 
-  } while(count > 0)
+  } while(count > 0);
 }
 
 void BhDensityEvaluate (const Data *d, double r0, Grid *grid)
