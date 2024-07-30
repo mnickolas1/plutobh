@@ -88,7 +88,7 @@ void BhDensity(const Data *d, Grid *grid)
       if(Left > 0 && Right > 0) {
         
         if(Right - Left < 1.0e-3 * Left)
-        count --;
+          count = 0;
       }
 
       if(g_nmass < (g_inputParam[BH_DES_NGB_MASS] - g_inputParam[BH_MAX_NGB_MASS_DEVIATION]))
@@ -121,6 +121,10 @@ void BhDensity(const Data *d, Grid *grid)
           g_r0 /= 1.26;
       }
     }
+
+    else
+      count = 0;
+
   } while(count > 0)
 }
 
