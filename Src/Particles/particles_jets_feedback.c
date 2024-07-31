@@ -143,7 +143,7 @@ void Particles_JETS_DensityEvaluate (const Data *d, int a, double r0, Grid *grid
   p_x[2][a]  = par_all[2];
 }
 
-void Particles_JETS_Feedback (const Data *d, double *r0, Grid *grid)
+void Particles_JETS_Feedback (const Data *d, double *p_r0, double (*p_x)[2], Grid *grid)
 
 { 
   int i,j,k;
@@ -178,16 +178,16 @@ void Particles_JETS_Feedback (const Data *d, double *r0, Grid *grid)
         /*update energy*/
         U[k][j][i][ENG] += /*(rhonew - rho) * u  +*/ Fkin / grid->dV[k][j][i] * rho / p_nmass[a];
         /*update momentum*/
-        double pcoord[3], kick_vector[3], r0, pj;
+        double pcoord[3], kick_vector[3], rvec, pj;
         pcoord[0] = p_x[0][a] - 150;
         pcoord[1] = p_x[1][a] - 150;
         pcoord[2] = p_x[2][a] - 300;
       
-        r0 = sqrt(pcoord[0]*pcoord[0]+pcoord[1]*pcoord[1]+pcoord[2]*pcoord[2]);
+        rvec = sqrt(pcoord[0]*pcoord[0]+pcoord[1]*pcoord[1]+pcoord[2]*pcoord[2]);
       
-        kick_vector[0] = pcoord[0] / r0;
-        kick_vector[1] = pcoord[1] / r0;
-        kick_vector[2] = pcoord[2] / r0;
+        kick_vector[0] = pcoord[0] / rvec;
+        kick_vector[1] = pcoord[1] / rvec;
+        kick_vector[2] = pcoord[2] / rvec;
         
         pj = sqrt(2 * rhonew * (U[k][j][i][ENG] - rho_e /*- (rhonew-rho) * u*/)) - sqrt(p2); 
 
