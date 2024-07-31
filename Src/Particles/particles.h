@@ -442,7 +442,7 @@ void    Particles_JETS_Update(Data *data, double dt, Grid *grid);
 void    Particles_JETS_Color(Data *data);
 void    Particles_JETS_Destroy(Data *data, Grid *grid);
 void    Particles_JETS_Density(const Data *, Grid *);
-void    Particles_JETS_Feedback(const Data *, double r0, Grid *);
+void    Particles_JETS_Feedback(const Data *, double *, Grid *);
 #endif
 
 #if PARTICLES == PARTICLES_LP
