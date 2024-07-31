@@ -98,7 +98,7 @@ void Particles_JETS_DensityEvaluate (const Data *d, int a, double r0, Grid *grid
 
   Data_Arr U = d->Uc;
 
-  PARTICLES_LOOP(CurNode, data->PHead){
+  PARTICLES_LOOP(CurNode, d->PHead){
     p = &(CurNode->p);
     
     if(p->color == 1){ 
