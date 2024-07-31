@@ -16,7 +16,7 @@ void Particles_JETS_Density(const Data *d, Grid *grid)
 { 
   p_r0[0] = p_r0[1] = 10;
 
-  for(int a = 0; a++; a<2) {
+  for(int a = 0; a<2; a++) {
 
     int count = 0;
     double Left = 0, Right = 0;
@@ -155,7 +155,7 @@ void Particles_JETS_Feedback (const Data *d, double *r0, Grid *grid)
 
   Data_Arr U = d->Uc;
 
-  for(int a=0; a++; a<2){
+  for(int a = 0 ; a<2; a++){
   
     DOM_LOOP(k,j,i){ 
       vx = x1[i] - p_x[0][a];
