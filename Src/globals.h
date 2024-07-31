@@ -187,6 +187,6 @@ double g_inputParam[32]; /**< Array containing the user-defined parameters.
   int p_count[2];
   double p_x[3][2];
   double p_nmass[2];
-  double p_r0[2] = 10;
+  double p_r0[2];
 #endif
 #endif	
