@@ -264,8 +264,8 @@ extern int p_nrestart;
 extern int p_feedback_flag; 
 extern int p_feedback_count;
 extern int p_count[2];
+extern double p_x[3][2];
 extern double p_nmass[2];
-extern double p_nnorm[2];
 extern double p_r0[2]; 
 #endif
 
