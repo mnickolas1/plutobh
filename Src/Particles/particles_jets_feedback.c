@@ -155,7 +155,7 @@ void Particles_JETS_Feedback (const Data *d, double *r0, Grid *grid)
 
   Data_Arr U = d->Uc;
 
-  for(int a = 0 ; a<2; a++){
+  for(int a = 0; a<2; a++){
   
     DOM_LOOP(k,j,i){ 
       vx = x1[i] - p_x[0][a];
