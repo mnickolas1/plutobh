@@ -14,8 +14,7 @@ static void Particles_JETS_DensityEvaluate(const Data *, int a, double r0, Grid 
 void Particles_JETS_Density(const Data *d, Grid *grid)
 
 { 
-  if(g_time == 0)
-    p_r0[0] = p_r0[1] = 10;
+  p_r0[0] = p_r0[1] = 10;
 
   for(int a = 0; a++; a<2) {
 
