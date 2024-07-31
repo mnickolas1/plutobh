@@ -153,6 +153,10 @@ void Particles_JETS_Feedback (const Data *data, double *p_r0, double (*p_x)[2], 
   double Vj = g_inputParam[VJET]; // code units
   double Fkin = 1. / 2. * Mj * Vj * Vj; 
 
+  x1 = grid->x[IDIR];
+  x2 = grid->x[JDIR];
+  x3 = grid->x[KDIR];
+  
   Data_Arr U = data->Uc;
 
   for(int a = 0; a<2; a++){
