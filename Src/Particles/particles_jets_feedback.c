@@ -80,7 +80,7 @@ void Particles_JETS_DensityEvaluate (const Data *d, int a, double r0, Grid *grid
 {
   int i, j, k, count = 0, count_all = 0;
   double nmass = 0, nmass_all = 0;
-  double *x1, *x2, *x3, vx, vy, vz, r, p[3], p_all[3];
+  double *x1, *x2, *x3, vx, vy, vz, r, par[3], par_all[3];
 
   particleNode *CurNode;
   Particle *p;
@@ -90,7 +90,7 @@ void Particles_JETS_DensityEvaluate (const Data *d, int a, double r0, Grid *grid
   double Vj = g_inputParam[VJET]; // code units
   double Fkin = 1. / 2. * Mj * Vj * Vj; 
 
-  p[0] = p[1] = p[2] = 0;
+  par[0] = par[1] = par[2] = 0;
 
   x1 = grid->x[IDIR];
   x2 = grid->x[JDIR];
@@ -104,27 +104,27 @@ void Particles_JETS_DensityEvaluate (const Data *d, int a, double r0, Grid *grid
     if(p->color == 1){ 
       if(a == 0){
         if(p->coord[KDIR] > 300){
-          p[0] = p->coord[IDIR];
-          p[1] = p->coord[JDIR];
-          p[2] = p->coord[KDIR];
+          par[0] = p->coord[IDIR];
+          par[1] = p->coord[JDIR];
+          par[2] = p->coord[KDIR];
         }
       }
       else if(a == 1){
         if(p->coord[KDIR] < 300){
-          p[0] = p->coord[IDIR];
-          p[1] = p->coord[JDIR];
-          p[2] = p->coord[KDIR];
+          par[0] = p->coord[IDIR];
+          par[1] = p->coord[JDIR];
+          par[2] = p->coord[KDIR];
         }
       }
     }
   }
 
-  MPI_Allreduce(p, p_all, 3, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+  MPI_Allreduce(par, par_all, 3, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
 
   DOM_LOOP(k,j,i){
-    vx = x1[i] - p_all[0];
-    vy = x2[j] - p_all[1];
-    vz = x3[k] - p_all[2];
+    vx = x1[i] - par_all[0];
+    vy = x2[j] - par_all[1];
+    vz = x3[k] - par_all[2];
         
     r = sqrt(vx*vx + vy*vy + vz*vz);
       
@@ -139,9 +139,9 @@ void Particles_JETS_DensityEvaluate (const Data *d, int a, double r0, Grid *grid
 
   p_count[a] = count_all;
   p_nmass[a] = nmass_all;
-  p_x[0][a]  = p_all[0];
-  p_x[1][a]  = p_all[1];
-  p_x[2][a]  = p_all[2];
+  p_x[0][a]  = par_all[0];
+  p_x[1][a]  = par_all[1];
+  p_x[2][a]  = par_all[2];
 }
 
 void Particles_JETS_Feedback (const Data *d, double *r0, Grid *grid)
