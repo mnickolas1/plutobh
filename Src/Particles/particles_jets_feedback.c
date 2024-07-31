@@ -9,9 +9,9 @@
 
 /* ********************************************************************* */
 
-static void Particles_JETS_DensityEvaluate(const Data *, int a, double r0, Grid *);
+static void Particles_JETS_DensityEvaluate(const Data *data, int a, double r0, Grid *grid);
 
-void Particles_JETS_Density(const Data *d, Grid *grid)
+void Particles_JETS_Density(const Data *data, Grid *grid)
 
 { 
   p_r0[0] = p_r0[1] = 10;
@@ -23,7 +23,7 @@ void Particles_JETS_Density(const Data *d, Grid *grid)
    
     do {
 
-      Particles_JETS_DensityEvaluate(d, a, p_r0[a], grid);
+      Particles_JETS_DensityEvaluate(data, a, p_r0[a], grid);
 
       if(p_nmass[a] < (g_inputParam[BH_DES_NGB_MASS] - g_inputParam[BH_MAX_NGB_MASS_DEVIATION]) || 
         p_nmass[a] > (g_inputParam[BH_DES_NGB_MASS] + g_inputParam[BH_MAX_NGB_MASS_DEVIATION])) {
@@ -74,7 +74,7 @@ void Particles_JETS_Density(const Data *d, Grid *grid)
   }
 }
 
-void Particles_JETS_DensityEvaluate (const Data *d, int a, double r0, Grid *grid)
+void Particles_JETS_DensityEvaluate (const Data *data, int a, double r0, Grid *grid)
 
 {
   int i, j, k, count = 0, count_all = 0;
@@ -95,9 +95,9 @@ void Particles_JETS_DensityEvaluate (const Data *d, int a, double r0, Grid *grid
   x2 = grid->x[JDIR];
   x3 = grid->x[KDIR];
 
-  Data_Arr U = d->Uc;
+  Data_Arr U = data->Uc;
 
-  PARTICLES_LOOP(CurNode, d->PHead){
+  PARTICLES_LOOP(CurNode, data->PHead){
     p = &(CurNode->p);
     
     if(p->color == 1){ 
@@ -143,7 +143,7 @@ void Particles_JETS_DensityEvaluate (const Data *d, int a, double r0, Grid *grid
   p_x[2][a]  = par_all[2];
 }
 
-void Particles_JETS_Feedback (const Data *d, double *p_r0, double (*p_x)[2], Grid *grid)
+void Particles_JETS_Feedback (const Data *data, double *p_r0, double (*p_x)[2], Grid *grid)
 
 { 
   int i,j,k;
@@ -153,7 +153,7 @@ void Particles_JETS_Feedback (const Data *d, double *p_r0, double (*p_x)[2], Gri
   double Vj = g_inputParam[VJET]; // code units
   double Fkin = 1. / 2. * Mj * Vj * Vj; 
 
-  Data_Arr U = d->Uc;
+  Data_Arr U = data->Uc;
 
   for(int a = 0; a<2; a++){
   

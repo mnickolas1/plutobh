@@ -441,8 +441,8 @@ int     Particles_JETS_Zone(double *x, Grid *grid);
 void    Particles_JETS_Update(Data *data, double dt, Grid *grid);
 void    Particles_JETS_Color(Data *data);
 void    Particles_JETS_Destroy(Data *data, Grid *grid);
-void    Particles_JETS_Density(const Data *, Grid *);
-void    Particles_JETS_Feedback(const Data *, double *, (double *)[2], Grid *);
+void    Particles_JETS_Density(const Data *data, Grid *grid);
+void    Particles_JETS_Feedback(const Data *data, double *p_r0, double (*p_x)[2], Grid *grid);
 #endif
 
 #if PARTICLES == PARTICLES_LP
