@@ -75,23 +75,26 @@ static void BhDensityEvaluate(const Data *, double r0, Grid *);
 void BhDensity(const Data *d, Grid *grid)
 
 {
-  int count = 0;
+  int count = 0, iter = 0;
   double Left = 0, Right = 0;
   
   do {
 
     BhDensityEvaluate(d, g_r0, grid);
 
+    if(g_intStage > 1)
+        break;
+
     if(g_nmass < (g_inputParam[BH_DES_NGB_MASS] - g_inputParam[BH_MAX_NGB_MASS_DEVIATION]) || 
       g_nmass > (g_inputParam[BH_DES_NGB_MASS] + g_inputParam[BH_MAX_NGB_MASS_DEVIATION])) {
      
       count ++;
 
-      if(Left > 0 && Right > 0) {
+      //if(Left > 0 && Right > 0) {
         
-        if(Right - Left < 1.0e-3 * Left)
-          count = 0;
-      }
+      //  if(Right - Left < 1.0e-3 * Left)
+      //    count = 0;
+      //}
 
       if(g_nmass < (g_inputParam[BH_DES_NGB_MASS] - g_inputParam[BH_MAX_NGB_MASS_DEVIATION]))
         Left = MAX(g_r0, Left);
@@ -108,13 +111,15 @@ void BhDensity(const Data *d, Grid *grid)
           Right = g_r0;
       }
 
-      if(Right > 0 && Left > 0)
-        g_r0 = pow(0.5 * (pow(Left, 3) + pow(Right, 3)), 1.0 / 3);
+      if(Right == 0 && Left == 0){
+        print("Right == Left == 0 !!\n");
+        QUIT_PLUTO(1);
+      }
       
       else {
                 
         if(Right == 0 && Left == 0)
-          QUIT_PLUTO("should not occur");
+          QUIT_PLUTO(1);
 
         if(Right == 0 && Left > 0)
           g_r0 *= 1.26;
@@ -126,6 +131,16 @@ void BhDensity(const Data *d, Grid *grid)
 
     else
       count = 0;
+
+    iter ++;       
+      
+    if(iter > 0)
+      print("BH_DENSITY: ngb iteration %d: %d.-> Hsml: %f, NumNgb: %d, Nmass: %f\n", iter, a, p_r0[a], p_count[a], p_nmass[a]);
+
+    if(iter > 48){
+      print("Failed to converge in neighbour iteration in bh_density() !!\n");
+      QUIT_PLUTO(1)
+    }
 
   } while(count > 0);
 }
