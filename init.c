@@ -181,8 +181,8 @@ void BhDensityEvaluate (const Data *d, double r0, Grid *grid)
                   
       if((pos_z_angle < theta) || (neg_z_angle < theta)){
         count ++;
-        nmass += U[k][j][i][RHO];
-        nnorm += U[k][j][i][RHO]*abs(vz);
+        nmass += U[k][j][i][RHO] * grid->dV[k][j][i];
+        nnorm += U[k][j][i][RHO] * grid->dV[k][j][i] * abs(vz);
       }
     }
   }
@@ -242,12 +242,12 @@ void BhFeedback (const Data *d, double r0, Grid *grid)
         double rho_e =  U[k][j][i][ENG] - p2 / 2 / rho;
         
         /*update mass*/
-        U[k][j][i][RHO] += Mj / grid->dV[k][j][i] * rho / g_nnorm * abs(vz);
+        U[k][j][i][RHO] += Mj * rho / g_nnorm * abs(vz);
         double rhonew = U[k][j][i][RHO];
-      
+        g_energy_exchange[0] += Mj * rho / g_nnorm * abs(vz) * grid->dV[k][j][i];
         /*update energy*/
-        U[k][j][i][ENG] += Fkin / grid->dV[k][j][i]  * rho / g_nnorm * abs(vz);
-        
+        U[k][j][i][ENG] += Fkin * rho / g_nnorm * abs(vz);
+        g_energy_exchange[1] += Fkin * rho / g_nnorm * abs(vz) * grid->dV[k][j][i];
         /*update momentum*/
         double kick_vector[3], pj;
         
@@ -270,6 +270,9 @@ void BhFeedback (const Data *d, double r0, Grid *grid)
       }
     }
   }
+  MPI_Allreduce(g_energy_exchange, g_energy_exchangeAll, 2, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+  if(g_intStage > 1)
+    print("JETS: Mass given by jets = %e, Energy given by jets = %e\n", g_energy_exchangeAll[0] / 2. / (Pj*g_time/Vj/Vj),  g_energy_exchangeAll[1] / 2. / (Pj*g_time));
 }
 
 #endif

@@ -907,6 +907,8 @@ extern int g_count;
 extern double g_nmass;
 extern double g_nnorm;
 extern double g_r0;
+extern double p_energy_exchange[2];
+extern double p_energy_exchangeAll[2];
 #endif
 /* ---- Maximum grid size for allocating static arrays ---- */
 

@@ -170,6 +170,8 @@ int g_count;
 double g_nmass;
 double g_nnorm;
 double g_r0 = 10;
+double p_energy_exchange[2];
+double p_energy_exchangeAll[2];
 #endif
 
 #if DEBUG == TRUE
