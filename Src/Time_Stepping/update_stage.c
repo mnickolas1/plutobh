@@ -354,7 +354,7 @@ CheckNaN (stateR->v, nbeg, nend, "StateR->v");
   if(p_feedback_flag > 0){
     
     if(p_feedback_flag == 1)
-      p_r0[0] = p_r0[1] = 1;
+      p_r0[0] = p_r0[1] = 10;
 
     Particles_JETS_Density(d, grid);
     Particles_JETS_Feedback(d, p_r0, p_x, grid);
