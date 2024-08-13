@@ -231,5 +231,5 @@ void Particles_JETS_Feedback (const Data *data, double *p_r0, double (*p_x)[2], 
     }
   }
   MPI_Allreduce(&p_energy_exchange, &p_energy_exchangeAll, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
-  print("\nJETS: Energy given by jets = %e, (%e)\n\n", p_energy_exchangeAll / (Pj * g_dt));
+  print("\nJETS: Energy given by jets = %e\n\n", p_energy_exchangeAll / (Pj * g_dt));
 }
