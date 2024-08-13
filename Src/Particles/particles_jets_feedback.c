@@ -60,8 +60,8 @@ void Particles_JETS_Density(const Data *data, Grid *grid)
         else {
                 
           if(Right == 0 && Left == 0){
-            print("\nRight == Left == 0\n\n")
-            QUIT_PLUTO();
+            print("\nRight == Left == 0\n\n");
+            QUIT_PLUTO(1);
           }
 
           if(Right == 0 && Left > 0)
@@ -82,7 +82,7 @@ void Particles_JETS_Density(const Data *data, Grid *grid)
 
       if(iter > 48){
         print("\nFailed to converge in neighbour iteration in bh_density()\n\n");
-        QUIT_PLUTO()
+        QUIT_PLUTO(1)
       }
 
     } while(count > 0);
@@ -230,6 +230,6 @@ void Particles_JETS_Feedback (const Data *data, double *p_r0, double (*p_x)[2], 
       }
     }
   }
-  MPI_Allreduce(p_energy_exchange, p_energy_exchangeAll, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+  MPI_Allreduce(&p_energy_exchange, &p_energy_exchangeAll, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
   print("\nJETS: Energy given by jets = %e, (%e)\n\n", p_energy_exchangeAll / (Pj * g_dt));
 }
