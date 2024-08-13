@@ -144,7 +144,7 @@ void Particles_JETS_DensityEvaluate (const Data *data, int a, double r0, Grid *g
       
     if(r < r0){
       count++;
-      nmass += U[k][j][i][RHO];
+      nmass += U[k][j][i][RHO] * grid->dV[k][j][i];
     }
   }
 
@@ -192,10 +192,10 @@ void Particles_JETS_Feedback (const Data *data, double *p_r0, double (*p_x)[2], 
         double e = rho_e / rho;
 
         /*update mass*/
-        U[k][j][i][RHO] += Mj / grid->dV[k][j][i] * rho / p_nmass[a];
+        U[k][j][i][RHO] += Mj * rho / p_nmass[a];
         double rhonew = U[k][j][i][RHO];
         /*update energy*/
-        U[k][j][i][ENG] += /*(rhonew - rho) * u  +*/ Fkin / grid->dV[k][j][i] * rho / p_nmass[a];
+        U[k][j][i][ENG] += /*(rhonew - rho) * u  +*/ Fkin * rho / p_nmass[a];
         /*update momentum*/
         double pcoord[3], kick_vector[3], rvec, pj;
         pcoord[0] = p_x[0][a] - 150;
