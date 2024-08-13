@@ -164,9 +164,9 @@ void Particles_JETS_Feedback (const Data *data, double *p_r0, double (*p_x)[2], 
   int i,j,k;
   double *x1,*x2,*x3,vx,vy,vz,r;
   /*energy jets*/
+  double Pj = g_inputParam[PJET] / (UNIT_DENSITY*pow(UNIT_LENGTH,2)*pow(UNIT_VELOCITY,3)); 
   double Mj = g_inputParam[MJET]; // code units
   double Vj = g_inputParam[VJET]; // code units
-  double Pj = g_inputParam[PJET];
   double Fkin = 1. / 2. * Mj * Vj * Vj; 
 
   x1 = grid->x[IDIR];
@@ -197,7 +197,7 @@ void Particles_JETS_Feedback (const Data *data, double *p_r0, double (*p_x)[2], 
         double rhonew = U[k][j][i][RHO];
         /*update energy*/
         U[k][j][i][ENG] += /*(rhonew - rho) * u  +*/ Fkin * rho / p_nmass[a];
-        p_energy_exchange += Fkin * rho / p_nmass[a] * grid->dV[k][j][i];
+        p_energy_exchange += /*(rhonew - rho) * u  +*/ Fkin * rho / p_nmass[a] * grid->dV[k][j][i];
         /*update momentum*/
         double pcoord[3], kick_vector[3], rvec, pj;
         pcoord[0] = p_x[0][a] - 150;
