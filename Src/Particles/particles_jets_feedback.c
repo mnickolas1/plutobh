@@ -33,11 +33,11 @@ void Particles_JETS_Density(const Data *data, Grid *grid)
      
         count ++;
 
-        if(Left > 0 && Right > 0) {
+        //if(Left > 0 && Right > 0) {
         
-          if(Right - Left < 1.0e-3 * Left)
-            count = 0;
-        }
+        //  if(Right - Left < 1.0e-3 * Left)
+        //    count = 0;
+        //}
 
         if(p_nmass[a] < (g_inputParam[BH_DES_NGB_MASS] - g_inputParam[BH_MAX_NGB_MASS_DEVIATION]))
           Left = MAX(p_r0[a], Left);
