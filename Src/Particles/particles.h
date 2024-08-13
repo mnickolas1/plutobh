@@ -267,8 +267,8 @@ extern int p_count[2];
 extern double p_x[3][2];
 extern double p_nmass[2];
 extern double p_r0[2]; 
-extern double p_energy_exchange;
-extern double p_energy_exchangeAll;
+extern double p_energy_exchange[2];
+extern double p_energy_exchangeAll[2];
 #endif
 
 /* *********************************************************************

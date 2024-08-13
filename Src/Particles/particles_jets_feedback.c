@@ -195,9 +195,10 @@ void Particles_JETS_Feedback (const Data *data, double *p_r0, double (*p_x)[2], 
         /*update mass*/
         U[k][j][i][RHO] += Mj * rho / p_nmass[a];
         double rhonew = U[k][j][i][RHO];
+        p_energy_exchange[0] += Mj * rho / p_nmass[a] * grid->dV[k][j][i];
         /*update energy*/
         U[k][j][i][ENG] += /*(rhonew - rho) * u  +*/ Fkin * rho / p_nmass[a];
-        p_energy_exchange += /*(rhonew - rho) * u  +*/ Fkin * rho / p_nmass[a] * grid->dV[k][j][i];
+        p_energy_exchange[1] += /*(rhonew - rho) * u  +*/ Fkin * rho / p_nmass[a] * grid->dV[k][j][i];
         /*update momentum*/
         double pcoord[3], kick_vector[3], rvec, pj;
         pcoord[0] = p_x[0][a] - 150;
@@ -230,7 +231,8 @@ void Particles_JETS_Feedback (const Data *data, double *p_r0, double (*p_x)[2], 
       }
     }
   }
-  MPI_Allreduce(&p_energy_exchange, &p_energy_exchangeAll, 1, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
+  MPI_Allreduce(p_energy_exchange, p_energy_exchangeAll, 2, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
   if(p_feedback_flag > 1)
-    print("\nJETS: Energy given by jets = %e\n\n", p_energy_exchangeAll / (2 * Pj * g_time));
+    print("\nJETS: Mass given by jets = %e, Energy given by jets = %e\n\n",
+      p_energy_exchangeAll[0] / (2 * Pj * g_time / Vj / Vj),  p_energy_exchangeAll[1] / (2 * Pj * g_time));
 }
