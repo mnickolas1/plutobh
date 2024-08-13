@@ -78,7 +78,7 @@ void Particles_JETS_Density(const Data *data, Grid *grid)
       iter ++;       
       
       if(iter > 0)
-        print("\nBH_DENSITY: ngb iteration %d: %d.-> Hsml: %f, NumNgb: %d, Nmass: %f\n\n", iter, a, p_r0[a], p_count[a], p_nmass[a]);
+        print("BH_DENSITY: ngb iteration %d: %d.-> Hsml: %f, NumNgb: %d, Nmass: %f\n", iter, a, p_r0[a], p_count[a], p_nmass[a]);
 
       if(iter > 48){
         print("\nFailed to converge in neighbour iteration in bh_density()\n\n");
@@ -197,7 +197,7 @@ void Particles_JETS_Feedback (const Data *data, double *p_r0, double (*p_x)[2], 
         double rhonew = U[k][j][i][RHO];
         /*update energy*/
         U[k][j][i][ENG] += /*(rhonew - rho) * u  +*/ Fkin * rho / p_nmass[a];
-        p_energy_exchange += Fkin * rho / p_nmass[a];
+        p_energy_exchange += Fkin * rho / p_nmass[a] * grid->dV[k][j][i];
         /*update momentum*/
         double pcoord[3], kick_vector[3], rvec, pj;
         pcoord[0] = p_x[0][a] - 150;
