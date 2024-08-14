@@ -111,15 +111,15 @@ void BhDensity(const Data *d, Grid *grid)
           Right = g_r0;
       }
 
-      if(Right == 0 && Left == 0){
+      if(Right > 0 && Left > 0)
+        g_r0 = pow(0.5 * (pow(Left, 3) + pow(Right, 3)), 1.0 / 3);
+
+      else {
+        
+        if(Right == 0 && Left == 0){
         print("Right == Left == 0 !!\n");
         QUIT_PLUTO(1);
-      }
-      
-      else {
-                
-        if(Right == 0 && Left == 0)
-          QUIT_PLUTO(1);
+        }
 
         if(Right == 0 && Left > 0)
           g_r0 *= 1.26;
