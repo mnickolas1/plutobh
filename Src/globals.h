@@ -169,7 +169,7 @@ double g_inputParam[32]; /**< Array containing the user-defined parameters.
 int g_count;
 double g_nmass;
 double g_nnorm;
-double g_r0 = 10;
+double g_r0 = 20;
 double g_energy_exchange[2];
 double g_energy_exchangeAll[2];
 #endif
