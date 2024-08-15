@@ -213,7 +213,7 @@ void BhFeedback (const Data *d, double r0, Grid *grid)
   /*jet parameters*/
   double Pj = g_inputParam[PJET] / (UNIT_DENSITY*pow(UNIT_LENGTH,2)*pow(UNIT_VELOCITY,3));
   double Vj = g_inputParam[VJET]; // code units 
-  double Mj = Pj * g_dt / (Vj*Vj);
+  double Mj = 2 * Pj * g_dt / (Vj*Vj);
   double Fkin = Pj * g_dt;
   
   Data_Arr U = d->Uc;
@@ -272,7 +272,7 @@ void BhFeedback (const Data *d, double r0, Grid *grid)
   }
   MPI_Allreduce(g_energy_exchange, g_energy_exchangeAll, 2, MPI_DOUBLE, MPI_SUM, MPI_COMM_WORLD);
   if(g_intStage > 1)
-    print("JETS: Mass given by jets = %e, Energy given by jets = %e\n", g_energy_exchangeAll[0] / 2. / (Pj*g_time/Vj/Vj),  g_energy_exchangeAll[1] / 2. / (Pj*g_time));
+    print("JETS: Mass given by jets = %e, Energy given by jets = %e\n", g_energy_exchangeAll[0] / 4. / (Pj*g_time/Vj/Vj),  g_energy_exchangeAll[1] / 2. / (Pj*g_time));
 }
 
 #endif
