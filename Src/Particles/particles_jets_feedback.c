@@ -25,6 +25,8 @@ void Particles_JETS_Density(const Data *data, Grid *grid)
 
       if(p_feedback_flag > 1)
         break;
+    
+      print("BH_DENSITY: ngb iteration %d: %d.-> Hsml: %f, NumNgb: %d, Nmass: %f\n", iter, a, p_r0[a], p_count[a], p_nmass[a]);
 
       if(p_nmass[a] < (g_inputParam[BH_DES_NGB_MASS] - g_inputParam[BH_MAX_NGB_MASS_DEVIATION]) || 
         p_nmass[a] > (g_inputParam[BH_DES_NGB_MASS] + g_inputParam[BH_MAX_NGB_MASS_DEVIATION])) {
@@ -74,9 +76,6 @@ void Particles_JETS_Density(const Data *data, Grid *grid)
         count = 0;
           
       iter ++;       
-      
-      if(iter > 0)
-        print("BH_DENSITY: ngb iteration %d: %d.-> Hsml: %f, NumNgb: %d, Nmass: %f\n", iter, a, p_r0[a], p_count[a], p_nmass[a]);
 
       if(iter > 48){
         print("Failed to converge in neighbour iteration in bh_density() !!\n");
