@@ -84,6 +84,8 @@ void BhDensity(const Data *d, Grid *grid)
 
     if(g_intStage > 1)
         break;
+    
+    print("BH_DENSITY: ngb iteration %d:-> Hsml: %f, NumNgb: %d, Nmass: %f\n", iter, g_r0, g_count, g_nmass);
 
     if(g_nmass < (g_inputParam[BH_DES_NGB_MASS] - g_inputParam[BH_MAX_NGB_MASS_DEVIATION]) || 
       g_nmass > (g_inputParam[BH_DES_NGB_MASS] + g_inputParam[BH_MAX_NGB_MASS_DEVIATION])) {
@@ -133,9 +135,6 @@ void BhDensity(const Data *d, Grid *grid)
       count = 0;
 
     iter ++;       
-      
-    if(iter > 0)
-      print("BH_DENSITY: ngb iteration %d:-> Hsml: %f, NumNgb: %d, Nmass: %f\n", iter, g_r0, g_count, g_nmass);
 
     if(iter > 48){
       print("Failed to converge in neighbour iteration in bh_density() !!\n");
