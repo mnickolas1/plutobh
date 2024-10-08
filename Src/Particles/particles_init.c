@@ -238,21 +238,16 @@ void Particles_Inject(Data *data, Grid *grid)
     
       int tot_particles_spawned = 2;
             
-      unsigned long seed = mix(clock(), time(NULL), getpid());
-      srand(seed);
+      double phi = ((double)rand() / RAND_MAX) * 2 * M_PI;
 
-      double phi, theta;
+      // Generate a random value for cosine(theta) to ensure uniform distribution in the cone
+      double cos_theta = ((double)rand() / RAND_MAX) * (cos(DEG_TO_RAD(10)) - 1) + 1;
+      double theta = acos(cos_theta); 
 
-      // Generate random angles for phi (azimuthal angle) and theta (polar angle)
-      phi = DEG_TO_RAD(rand() % 360);
-      if(rand() % 2 == 0)
-        theta = DEG_TO_RAD(rand() % 21 - 10);
-      else
-        theta = DEG_TO_RAD(rand() % 21 + 170);
-      // Calculate x, y, and z components
-      double x = cos(phi) * sin(theta);
-      double y = sin(phi) * sin(theta);
-      double z = cos(theta);
+      // Convert spherical coordinates to Cartesian coordinates
+      double x = sin(theta) * cos(phi); 
+      double y = sin(theta) * sin(phi);  
+      double z = cos(theta);               
 
       for(int i=0; i<tot_particles_spawned; i++){
       /* Assign properties to the spawned particles */
