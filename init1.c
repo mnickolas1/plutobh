@@ -25,7 +25,7 @@ void Init (double *v, double x1, double x2, double x3)
   
   double beta  = 0.38;
   double rc    = 10;
-  double rho_0 = 3 * pow(10,-26) / UNIT_DENSITY;
+  double rho_0 = 8 * pow(10,-26) / UNIT_DENSITY;
   
   double r, dx, dy, dz;
   
