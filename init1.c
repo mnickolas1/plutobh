@@ -22,6 +22,8 @@ void Init (double *v, double x1, double x2, double x3)
  *********************************************************************** */
 {
  //Initial conditions for jet
+
+  srand((unsigned int)time(NULL));
   
   double beta  = 0.38;
   double rc    = 10;

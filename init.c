@@ -23,6 +23,8 @@ void Init (double *v, double x1, double x2, double x3)
 {
  //Initial conditions for jet
   
+  srand((unsigned int)time(NULL));
+
   v[RHO] = 3.e-26 / UNIT_DENSITY;
   
   v[VX1] = 0.0;
