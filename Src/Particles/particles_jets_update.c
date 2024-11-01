@@ -55,9 +55,9 @@ void Particles_JETS_Color(Data *data)
     p = &(CurNode->p);
     
     if(p->color < 0){
-      x = p->coord[IDIR] - 150;
-      y = p->coord[JDIR] - 150;
-      z = p->coord[KDIR] - 300;
+      x = p->coord[IDIR] - g_domEnd[0]/2;
+      y = p->coord[JDIR] - g_domEnd[1]/2;
+      z = p->coord[KDIR] - g_domEnd[2]/2;
 
       r2 = x*x + y*y + z*z;
 

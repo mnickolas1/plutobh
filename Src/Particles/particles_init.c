@@ -222,9 +222,9 @@ void Particles_Inject(Data *data, Grid *grid)
   Particle p; 
 
   double bhx[3];
-  bhx[0] = 150;
-  bhx[1] = 150;
-  bhx[2] = 300;
+  bhx[0] = g_domEnd[0]/2;
+  bhx[1] = g_domEnd[1]/2;
+  bhx[2] = g_domEnd[2]/2;
  
   Pj = g_inputParam[PJET] / (UNIT_DENSITY*pow(UNIT_LENGTH,2)*pow(UNIT_VELOCITY,3));
   Mj = g_inputParam[MJET]; // code units

@@ -114,14 +114,14 @@ void Particles_JETS_DensityEvaluate (const Data *data, int a, double r0, Grid *g
     
     if(p->color == 1){ 
       if(a == 0){
-        if(p->coord[KDIR] > 300){
+        if(p->coord[KDIR] > g_domEnd[2]/2){
           par[0] = p->coord[IDIR];
           par[1] = p->coord[JDIR];
           par[2] = p->coord[KDIR];
         }
       }
       else if(a == 1){
-        if(p->coord[KDIR] < 300){
+        if(p->coord[KDIR] < g_domEnd[2]/2){
           par[0] = p->coord[IDIR];
           par[1] = p->coord[JDIR];
           par[2] = p->coord[KDIR];
@@ -198,9 +198,9 @@ void Particles_JETS_Feedback (const Data *data, double *p_r0, double (*p_x)[2], 
         p_energy_exchange[1] += /*(rhonew - rho) * u  +*/ Fkin * rho / p_nmass[a] * grid->dV[k][j][i];
         /*update momentum*/
         double pcoord[3], kick_vector[3], rvec, pj;
-        pcoord[0] = p_x[0][a] - 150;
-        pcoord[1] = p_x[1][a] - 150;
-        pcoord[2] = p_x[2][a] - 300;
+        pcoord[0] = p_x[0][a] - g_domEnd[0]/2;
+        pcoord[1] = p_x[1][a] - g_domEnd[1]/2;
+        pcoord[2] = p_x[2][a] - g_domEnd[2]/2;
       
         rvec = sqrt(pcoord[0]*pcoord[0]+pcoord[1]*pcoord[1]+pcoord[2]*pcoord[2]);
       

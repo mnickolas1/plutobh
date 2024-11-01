@@ -29,9 +29,9 @@ void Init (double *v, double x1, double x2, double x3)
   
   double r, dx, dy, dz;
   
-  dx = x1 - 150;
-  dy = x2 - 150;
-  dz = x3 - 300;
+  dx = x1 - g_domEnd[0]/2;
+  dy = x2 - g_domEnd[1]/2;
+  dz = x3 - g_domEnd[2]/2;
   
   r = sqrt(dx*dx + dy*dy + dz*dz);
  
@@ -103,9 +103,9 @@ void BodyForceVector(double *v, double *g, double x1, double x2, double x3)
   
   double r, dx, dy, dz;
   
-  dx = x1 - 150;
-  dy = x2 - 150;
-  dz = x3 - 300;
+  dx = x1 - g_domEnd[0]/2;
+  dy = x2 - g_domEnd[1]/2;
+  dz = x3 - g_domEnd[2]/2;
   
   r = sqrt(dx*dx + dy*dy + dz*dz);
 
