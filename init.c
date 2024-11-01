@@ -167,9 +167,9 @@ void BhDensityEvaluate (const Data *d, double r0, Grid *grid)
   x3 = grid->x[KDIR];
   
   DOM_LOOP(k,j,i){
-    vx = x1[i] - 150;
-    vy = x2[j] - 150;
-    vz = x3[k] - 300;
+    vx = x1[i] - g_domEnd[0]/2;
+    vy = x2[j] - g_domEnd[1]/2;
+    vz = x3[k] - g_domEnd[2]/2;
     r = sqrt(vx*vx + vy*vy + vz*vz);
     if (r <= r0){
       
@@ -221,9 +221,9 @@ void BhFeedback (const Data *d, double r0, Grid *grid)
   x3 = grid->x[KDIR];
     
   DOM_LOOP(k,j,i){
-    vx = x1[i] - 150;
-    vy = x2[j] - 150;
-    vz = x3[k] - 300;
+    vx = x1[i] - g_domEnd[0]/2;
+    vy = x2[j] - g_domEnd[1]/2;
+    vz = x3[k] - g_domEnd[2]/2;
     r = sqrt(vx*vx + vy*vy + vz*vz);
     if (r <= r0){
       
