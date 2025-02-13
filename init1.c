@@ -27,7 +27,7 @@ void Init (double *v, double x1, double x2, double x3)
   
   double beta  = 0.38;
   double rc    = 10;
-  double rho_0 = 9 * pow(10,-26) / UNIT_DENSITY;
+  double rho_0 = pow(10,-25) / UNIT_DENSITY;
   
   double r, dx, dy, dz;
   
@@ -97,8 +97,8 @@ void BodyForceVector(double *v, double *g, double x1, double x2, double x3)
  *
  *********************************************************************** */
 {
-  double rc   = 10;
   double beta = 0.38;
+  double rc   = 10;
   
   double u  = pow(10,7) * CONST_kB / (g_gamma - 1) / CONST_mp / 0.6 /
     (UNIT_VELOCITY * UNIT_VELOCITY); 

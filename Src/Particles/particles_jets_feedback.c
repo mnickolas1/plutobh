@@ -28,8 +28,8 @@ void Particles_JETS_Density(const Data *data, Grid *grid)
     
       print("BH_DENSITY: ngb iteration %d: %d.-> Hsml: %f, NumNgb: %d, Nmass: %f\n", iter, a, p_r0[a], p_count[a], p_nmass[a]);
 
-      if(p_nmass[a] < (g_inputParam[BH_DES_NGB_MASS] - g_inputParam[BH_MAX_NGB_MASS_DEVIATION]) || 
-        p_nmass[a] > (g_inputParam[BH_DES_NGB_MASS] + g_inputParam[BH_MAX_NGB_MASS_DEVIATION])) {
+      if(p_count[a] < (g_inputParam[BH_DES_NGB_MASS] - g_inputParam[BH_MAX_NGB_MASS_DEVIATION]) || 
+        p_count[a] > (g_inputParam[BH_DES_NGB_MASS] + g_inputParam[BH_MAX_NGB_MASS_DEVIATION])) {
      
         count ++;
 
@@ -39,7 +39,7 @@ void Particles_JETS_Density(const Data *data, Grid *grid)
         //    count = 0;
         //}
 
-        if(p_nmass[a] < (g_inputParam[BH_DES_NGB_MASS] - g_inputParam[BH_MAX_NGB_MASS_DEVIATION]))
+        if(p_count[a] < (g_inputParam[BH_DES_NGB_MASS] - g_inputParam[BH_MAX_NGB_MASS_DEVIATION]))
           Left = MAX(p_r0[a], Left);
 
         else {
