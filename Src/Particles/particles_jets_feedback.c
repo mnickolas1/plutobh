@@ -171,6 +171,7 @@ void Particles_JETS_Feedback (const Data *data, double *p_r0, double (*p_x)[2], 
   x3 = grid->x[KDIR];
   
   Data_Arr U = data->Uc;
+  Data_Arr V = data->Vc;
 
   for(int a = 0; a<2; a++){
   
@@ -213,6 +214,9 @@ void Particles_JETS_Feedback (const Data *data, double *p_r0, double (*p_x)[2], 
         U[k][j][i][MX1] += kick_vector[0] * pj;
         U[k][j][i][MX2] += kick_vector[1] * pj;
         U[k][j][i][MX3] += kick_vector[2] * pj;
+
+        /*update tracer*/
+        V[TRC] = 1;
 
         /*momentum jets*/
         /*U[k][j][i][MX1] += p->mass * p->speed[IDIR] / grid->dV[k][j][i];
