@@ -216,7 +216,7 @@ void Particles_JETS_Feedback (const Data *data, double *p_r0, double (*p_x)[2], 
         U[k][j][i][MX3] += kick_vector[2] * pj;
 
         /*update tracer*/
-        V[TRC][k][j][i]= 1;
+        V[TRC][k][j][i] = 1;
 
         /*momentum jets*/
         /*U[k][j][i][MX1] += p->mass * p->speed[IDIR] / grid->dV[k][j][i];
