@@ -48,6 +48,8 @@ void Init (double *v, double x1, double x2, double x3)
   utherm_0 /= (UNIT_VELOCITY * UNIT_VELOCITY);
   
   v[PRS] = v[RHO]*utherm_0*(g_gamma - 1);
+
+  v[TRC] = 0;
 }
 
 /* ********************************************************************* */
